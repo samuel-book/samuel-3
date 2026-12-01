@@ -3,6 +3,7 @@ channels:
   - conda-forge
   - defaults
 dependencies:
+  - geopandas
   - graphviz
   - jupyter
   - jupyterlab
