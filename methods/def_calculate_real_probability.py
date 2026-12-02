@@ -4,6 +4,11 @@ def calculate_real_probability(p_train: float,
     """
     Adjusts a predicted probability from a model trained on an artificially 
     sampled dataset to reflect the real-world population prevalence.
+
+    A key assumption is  **Pure label shift.** P(x | y) has to be the same in
+    the training data and the real population. Rebalancing by under- or oversampling
+    on the outcome alone meets this. Sampling that also depended on other features
+    (site, time period, case mix) would not.
     
     Parameters:
     -----------
@@ -20,7 +25,8 @@ def calculate_real_probability(p_train: float,
     --------
     float
         The recalibrated probability adjusted for the real-world population.
-    """
+
+   """
     
     # Handle edge cases to prevent division by zero or log issues
     if p_train <= 0.0:

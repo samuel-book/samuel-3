@@ -1,85 +1,85 @@
 characteristic,treatment_group,band,mean,count
-NIHSS,early_both,≤10,0.19236524676200822,365
-NIHSS,early_both,11-15,0.2486648711378816,475
-NIHSS,early_both,16-20,0.2341327569726769,755
-NIHSS,early_both,>20,0.18220795939220533,711
-NIHSS,early_thrombectomy_only,≤10,0.13120977859021998,150
-NIHSS,early_thrombectomy_only,11-15,0.18601028845793288,226
-NIHSS,early_thrombectomy_only,16-20,0.16572726347044192,336
-NIHSS,early_thrombectomy_only,>20,0.1489213682472461,395
-NIHSS,early_thrombolysis_late_thrombectomy,≤10,0.057423329668931065,543
-NIHSS,early_thrombolysis_late_thrombectomy,11-15,0.12005682165704955,668
-NIHSS,early_thrombolysis_late_thrombectomy,16-20,0.12737652387774098,840
-NIHSS,early_thrombolysis_late_thrombectomy,>20,0.09945785115053155,663
-NIHSS,early_thrombolysis_only,≤10,0.11803804439823141,13391
-NIHSS,early_thrombolysis_only,11-15,0.1506783211099679,6090
-NIHSS,early_thrombolysis_only,16-20,0.1369589409871675,4387
-NIHSS,early_thrombolysis_only,>20,0.10223010205677313,3803
-NIHSS,late_both,≤10,0.027861108394752865,38
-NIHSS,late_both,11-15,0.16825856063760855,44
-NIHSS,late_both,16-20,0.22831132734921505,30
-NIHSS,late_both,>20,0.12785941580092217,29
-NIHSS,late_thrombectomy_only,≤10,0.05149464577996033,406
-NIHSS,late_thrombectomy_only,11-15,0.05728380411640058,464
-NIHSS,late_thrombectomy_only,16-20,0.09391232746001352,543
-NIHSS,late_thrombectomy_only,>20,0.07764769440924939,463
-NIHSS,late_thrombolysis_only,≤10,0.07104731368341807,622
-NIHSS,late_thrombolysis_only,11-15,0.11466425369701112,279
-NIHSS,late_thrombolysis_only,16-20,0.063498271787527,150
-NIHSS,late_thrombolysis_only,>20,0.053198272668347334,137
-Age,early_both,<60,0.19745583975064807,531
-Age,early_both,60-69,0.247357904149132,528
-Age,early_both,70-79,0.24107822053083353,700
-Age,early_both,80+,0.16551934685730676,548
-Age,early_thrombectomy_only,<60,0.1597376460178315,192
-Age,early_thrombectomy_only,60-69,0.20784310930821373,210
-Age,early_thrombectomy_only,70-79,0.1621408179111128,317
-Age,early_thrombectomy_only,80+,0.13018755849429184,388
-Age,early_thrombolysis_late_thrombectomy,<60,0.09777492359213118,597
-Age,early_thrombolysis_late_thrombectomy,60-69,0.12653614233490965,569
-Age,early_thrombolysis_late_thrombectomy,70-79,0.10814738410831908,814
-Age,early_thrombolysis_late_thrombectomy,80+,0.08979972099455841,734
-Age,early_thrombolysis_only,<60,0.1439114783798523,4402
-Age,early_thrombolysis_only,60-69,0.15314851474956506,4729
-Age,early_thrombolysis_only,70-79,0.1387524145024035,7687
-Age,early_thrombolysis_only,80+,0.09798932646436796,10857
-Age,late_both,<60,0.07703591667461594,28
-Age,late_both,60-69,0.19065126105262464,34
-Age,late_both,70-79,0.10187752912890805,49
-Age,late_both,80+,0.1796071398587867,30
-Age,late_thrombectomy_only,<60,0.05581580719089288,352
-Age,late_thrombectomy_only,60-69,0.07443151452637953,338
-Age,late_thrombectomy_only,70-79,0.08814772828139913,580
-Age,late_thrombectomy_only,80+,0.06353315045317079,606
-Age,late_thrombolysis_only,<60,0.07663399726948529,192
-Age,late_thrombolysis_only,60-69,0.09882331683918748,224
-Age,late_thrombolysis_only,70-79,0.09849744614396228,331
-Age,late_thrombolysis_only,80+,0.05366452004453171,442
-Pre-stroke mRS,early_both,0,0.22911694197948113,1591
-Pre-stroke mRS,early_both,1,0.19552949253475138,500
-Pre-stroke mRS,early_both,2,0.14854481810311854,172
-Pre-stroke mRS,early_both,3-5,0.16076979721038298,44
-Pre-stroke mRS,early_thrombectomy_only,0,0.17096532893171273,544
-Pre-stroke mRS,early_thrombectomy_only,1,0.1624507146132905,347
-Pre-stroke mRS,early_thrombectomy_only,2,0.12436053149648736,167
-Pre-stroke mRS,early_thrombectomy_only,3-5,0.12417035294244078,49
-Pre-stroke mRS,early_thrombolysis_late_thrombectomy,0,0.10847050180852981,1930
-Pre-stroke mRS,early_thrombolysis_late_thrombectomy,1,0.09830394708828043,530
-Pre-stroke mRS,early_thrombolysis_late_thrombectomy,2,0.09141938385091915,197
-Pre-stroke mRS,early_thrombolysis_late_thrombectomy,3-5,0.08520844177826761,57
-Pre-stroke mRS,early_thrombolysis_only,0,0.14459869818478382,14723
-Pre-stroke mRS,early_thrombolysis_only,1,0.12489510469948324,5021
-Pre-stroke mRS,early_thrombolysis_only,2,0.10263714178285545,2824
-Pre-stroke mRS,early_thrombolysis_only,3-5,0.08661158005031536,5107
-Pre-stroke mRS,late_both,0,0.19977647920630423,92
-Pre-stroke mRS,late_both,1,0.0404721489514843,38
-Pre-stroke mRS,late_both,2,-0.0004783182668431685,8
-Pre-stroke mRS,late_both,3-5,-0.29806317841435587,3
-Pre-stroke mRS,late_thrombectomy_only,0,0.07360080569823699,1061
-Pre-stroke mRS,late_thrombectomy_only,1,0.06669960350957423,541
-Pre-stroke mRS,late_thrombectomy_only,2,0.06989123571647661,207
-Pre-stroke mRS,late_thrombectomy_only,3-5,0.08640838031528086,67
-Pre-stroke mRS,late_thrombolysis_only,0,0.09955594354260257,633
-Pre-stroke mRS,late_thrombolysis_only,1,0.05775054019706683,233
-Pre-stroke mRS,late_thrombolysis_only,2,0.0356020894384603,131
-Pre-stroke mRS,late_thrombolysis_only,3-5,0.06267636008453858,192
+NIHSS,early_both,≤10,0.19501620000426556,365
+NIHSS,early_both,11-15,0.2541854438361895,475
+NIHSS,early_both,16-20,0.23426374522381538,755
+NIHSS,early_both,>20,0.1724620673791314,711
+NIHSS,early_thrombectomy_only,≤10,0.1347850545274233,150
+NIHSS,early_thrombectomy_only,11-15,0.18253237961833416,226
+NIHSS,early_thrombectomy_only,16-20,0.16516238812043843,336
+NIHSS,early_thrombectomy_only,>20,0.15079719727470275,395
+NIHSS,early_thrombolysis_late_thrombectomy,≤10,0.05863032362171725,543
+NIHSS,early_thrombolysis_late_thrombectomy,11-15,0.12106681634391056,668
+NIHSS,early_thrombolysis_late_thrombectomy,16-20,0.1226856638227865,840
+NIHSS,early_thrombolysis_late_thrombectomy,>20,0.09860014218483189,663
+NIHSS,early_thrombolysis_only,≤10,0.11691661615675836,13391
+NIHSS,early_thrombolysis_only,11-15,0.15030057880560038,6090
+NIHSS,early_thrombolysis_only,16-20,0.1363869289914689,4387
+NIHSS,early_thrombolysis_only,>20,0.10110208382246733,3803
+NIHSS,late_both,≤10,0.02847853513668017,38
+NIHSS,late_both,11-15,0.18354982781408485,44
+NIHSS,late_both,16-20,0.24256640107538419,30
+NIHSS,late_both,>20,0.13952805769618212,29
+NIHSS,late_thrombectomy_only,≤10,0.051298214230468674,406
+NIHSS,late_thrombectomy_only,11-15,0.05550423833293356,464
+NIHSS,late_thrombectomy_only,16-20,0.09442218149370464,543
+NIHSS,late_thrombectomy_only,>20,0.07482357251842062,463
+NIHSS,late_thrombolysis_only,≤10,0.06825321242255847,622
+NIHSS,late_thrombolysis_only,11-15,0.11251658751087912,279
+NIHSS,late_thrombolysis_only,16-20,0.06466407462080384,150
+NIHSS,late_thrombolysis_only,>20,0.05274798371222232,137
+Age,early_both,<60,0.197575115124395,531
+Age,early_both,60-69,0.24590806928038222,528
+Age,early_both,70-79,0.23904689564870454,700
+Age,early_both,80+,0.1635231537028612,548
+Age,early_thrombectomy_only,<60,0.16051019004198344,192
+Age,early_thrombectomy_only,60-69,0.2023630915837708,210
+Age,early_thrombectomy_only,70-79,0.1544270886615401,317
+Age,early_thrombectomy_only,80+,0.13985035690327582,388
+Age,early_thrombolysis_late_thrombectomy,<60,0.09108671387626098,597
+Age,early_thrombolysis_late_thrombectomy,60-69,0.12467236341857306,569
+Age,early_thrombolysis_late_thrombectomy,70-79,0.11013834099197636,814
+Age,early_thrombolysis_late_thrombectomy,80+,0.09014550188997861,734
+Age,early_thrombolysis_only,<60,0.14195626457030594,4402
+Age,early_thrombolysis_only,60-69,0.1517040841358758,4729
+Age,early_thrombolysis_only,70-79,0.13830580453178778,7687
+Age,early_thrombolysis_only,80+,0.09750425883447637,10857
+Age,late_both,<60,0.12447645233581987,28
+Age,late_both,60-69,0.1932145287136221,34
+Age,late_both,70-79,0.10166503526857246,49
+Age,late_both,80+,0.1815153698212743,30
+Age,late_thrombectomy_only,<60,0.05262542250409632,352
+Age,late_thrombectomy_only,60-69,0.07215730649810882,338
+Age,late_thrombectomy_only,70-79,0.08583136319613208,580
+Age,late_thrombectomy_only,80+,0.06567671818416258,606
+Age,late_thrombolysis_only,<60,0.07983510373523212,192
+Age,late_thrombolysis_only,60-69,0.09092067775524396,224
+Age,late_thrombolysis_only,70-79,0.09562209169920263,331
+Age,late_thrombolysis_only,80+,0.05337469660818418,442
+Pre-stroke mRS,early_both,0,0.22855383122492917,1591
+Pre-stroke mRS,early_both,1,0.19182443120662893,500
+Pre-stroke mRS,early_both,2,0.14587897261823465,172
+Pre-stroke mRS,early_both,3-5,0.1605185800418982,44
+Pre-stroke mRS,early_thrombectomy_only,0,0.1711395463586633,544
+Pre-stroke mRS,early_thrombectomy_only,1,0.1635421124874046,347
+Pre-stroke mRS,early_thrombectomy_only,2,0.12352040420184472,167
+Pre-stroke mRS,early_thrombectomy_only,3-5,0.1235223989975837,49
+Pre-stroke mRS,early_thrombolysis_late_thrombectomy,0,0.10671904382495584,1930
+Pre-stroke mRS,early_thrombolysis_late_thrombectomy,1,0.09818232057585836,530
+Pre-stroke mRS,early_thrombolysis_late_thrombectomy,2,0.09115666590648223,197
+Pre-stroke mRS,early_thrombolysis_late_thrombectomy,3-5,0.09078075882565363,57
+Pre-stroke mRS,early_thrombolysis_only,0,0.14359364891681134,14723
+Pre-stroke mRS,early_thrombolysis_only,1,0.12429853518980603,5021
+Pre-stroke mRS,early_thrombolysis_only,2,0.10063357563789825,2824
+Pre-stroke mRS,early_thrombolysis_only,3-5,0.08647720625164519,5107
+Pre-stroke mRS,late_both,0,0.214444006934359,92
+Pre-stroke mRS,late_both,1,0.04071468062652412,38
+Pre-stroke mRS,late_both,2,0.00786516373203914,8
+Pre-stroke mRS,late_both,3-5,-0.2857484490536237,3
+Pre-stroke mRS,late_thrombectomy_only,0,0.07253278939902377,1061
+Pre-stroke mRS,late_thrombectomy_only,1,0.06534997470801696,541
+Pre-stroke mRS,late_thrombectomy_only,2,0.06861491492018174,207
+Pre-stroke mRS,late_thrombectomy_only,3-5,0.08926398407884797,67
+Pre-stroke mRS,late_thrombolysis_only,0,0.09541289445171146,633
+Pre-stroke mRS,late_thrombolysis_only,1,0.053385922397406235,233
+Pre-stroke mRS,late_thrombolysis_only,2,0.0376039772562459,131
+Pre-stroke mRS,late_thrombolysis_only,3-5,0.06862342114841392,192
