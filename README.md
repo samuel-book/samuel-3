@@ -31,7 +31,7 @@ Forward feature selection for outcomes and for treatment use, for all patients a
 - `04_feature_selection_los_no_treatmnent.ipynb`: length of stay, untreated patients.
 - `05_feature_selection_thrombolysis.ipynb`: use of thrombolysis.
 - `06_feature_selection_thrombectomy.ipynb`: use of thrombectomy.
-- `07_feature_selection_thrombolysis_induced_haemorrhage.ipynb`: thrombolysis-induced haemorrhage.
+- `07_feature_selection_thrombolysis_induced_haemorrhage.ipynb`: thrombolysis-induced haemorrhage, in patients who received thrombolysis.
 - `08_feature_selection_disability_less_3.ipynb`: mRS 0–2 at discharge.
 - `08_feature_selection_disability_less_3_or_not_worse.ipynb`: good outcome (mRS 0–2, or not worse than pre-stroke) at discharge.
 - `09_feature_selection_disability_less_6.ipynb`: mRS 0–5 (survival) at discharge.
@@ -50,7 +50,7 @@ Outcome and treatment-use models explained with SHAP values.
 - `04_shap_mrs_3_5_all_patients_survivers.ipynb`: mRS 3–5 at discharge, all surviving patients.
 - `05_thrombolysis_use_all_patients.ipynb`: use of thrombolysis.
 - `06_thrombectomy_use_all_patients.ipynb`: use of thrombectomy.
-- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage.
+- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage, in patients who received thrombolysis.
 - `08_shap_los_all_patients.ipynb`: length of stay, all patients.
 - `09_shap_survival_untreated_patients.ipynb`: survival, untreated patients.
 - `10_shap_mrs_0_2_untreated_patients.ipynb`: mRS 0–2 at discharge, untreated patients.
