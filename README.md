@@ -15,7 +15,11 @@ Within each folder, notebooks are numbered in the order they are intended to be 
 Descriptive statistics.
 
 - `01_correlations.ipynb`: correlations between variables in the data.
-- `02_thrombctomy.ipynb`: descriptive statistics for thrombectomy.
+- `02_thrombctomy.ipynb`: thrombectomy use, and variation between stroke teams in transfer for thrombectomy.
+- `03a_geography_data_processing.ipynb`: prepares the geographical data for `03b`: finds the nearest mechanical thrombectomy (MT) unit for each stroke unit and each small area (LSOA), with road travel times, using the 2024/25 stroke unit list.
+- `03b_geography_maps.ipynb`: maps road travel time from every LSOA in England to an MT centre under three pathways (direct to the nearest MT centre; to the nearest thrombolysis unit then its designated MT centre; to the nearest thrombolysis unit then the MT centre nearest to it), the extra time each transfer pathway adds, and where designated transfers send patients further than the nearest MT centre.
+
+Results are saved in `output/`.
 
 ### `2_feature_selection/`
 
@@ -68,13 +72,22 @@ S-learner analyses: a single outcome model with treatment as a feature, with eff
 
 - `01_non_mild_thrombolysis_thrombectomy_s_learner_good_outcome.ipynb`: IVT and MT in non-mild stroke arriving within 6 hours.
 - `02_mild_thrombolysis_s_learner_mRS_2.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours.
+- `03_mild_thrombolysis_s_learner_mRS_2_nihss_detail.ipynb`: as `02`, but the models use the 15 NIHSS item scores in place of the total, to show which deficits affect outcome and where thrombolysis is most effective.
+- `04_mild_moderate_thrombolysis_s_learner_mRS_2_nihss_detail.ipynb`: as `03`, for moderate stroke (NIHSS 6–10) arriving within 4 hours.
+- `05_nihss_over_10_thrombolysis_thrombectomy_s_learner_good_outcome.ipynb`: IVT and MT, and how soon after onset they are given, in stroke with NIHSS > 10 (or a recorded large vessel occlusion) arriving within 6 hours, at stroke teams giving at least 10 thrombectomies.
 
 ### `6_ml_double_robust_causal_forest/`
 
-Doubly robust causal forest analyses (EconML) of heterogeneous treatment effects. Results can be compared with folders 4 and 5.
+Doubly robust causal forest analyses (EconML) of heterogeneous treatment effects. Results can be compared with folders 4 and 5 (see folder 7).
 
 - `01_non_mild_thrombolysis_thrombectomy_causal_forest_good_outcome.ipynb`: IVT and MT in non-mild stroke arriving within 6 hours.
 - `02_mild_thrombolysis_causal_forest_good_outcome.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours.
+
+### `7_comparisons/`
+
+Side-by-side comparison of the causal methods. No new analysis; results are saved in `output/`.
+
+- `01_non_mild_method_comparison_forest_plot.ipynb`: forest plot of the effect of each IVT and MT strategy (early against late treatment) on good outcome in non-mild stroke arriving within 6 hours, as estimated by target trial emulation, causal forest and S-learner.
 
 ### `9_DAGs/`
 
@@ -85,6 +98,20 @@ Directed acyclic graphs (DAGs) of the key determinants of treatment use and outc
 ### `methods/`
 
 A written description of the causal methods ([PDF](methods/samuel_3_causal_methods_description.pdf)) and a plain-language [glossary](methods/causal_methods_glossary.md) of the terms and abbreviations used.
+
+The folder also holds `def_calculate_real_probability.py`, a helper function used by the notebooks.
+
+### `guidelines/`
+
+Reporting guideline checklists in Markdown (STROBE, RECORD, TARGET, TRIPOD, TRIPOD+AI), used to check the notebooks and papers.
+
+### `prompts/`
+
+Prompts used with AI assistants for writing notebooks (`notebook_prompt.md`) and papers (`clinical_data_science_paper_prompt.md`). Older versions are in `prompts.md` and `jupyter_prompt.md` in the top-level folder.
+
+### `misc/`
+
+Figures for presentations: a visual abstract, a pathway infographic, and `stickmen.ipynb`, which draws the stick-figure images.
 
 ### `data/`
 
