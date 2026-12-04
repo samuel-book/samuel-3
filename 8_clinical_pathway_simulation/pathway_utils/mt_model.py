@@ -259,18 +259,46 @@ class ThrombectomyModel:
     ivt_given_mt : float or None
         Proportion of MT patients also receiving IVT (at the first unit),
         applied to all teams. None uses each team's observed proportion.
+    cap_net_delay : bool
+        Cap IVT-only teams' net delay at the Tukey fences (Q1 - k*IQR,
+        Q3 + k*IQR, k = `iqr_multiplier`) of team-level estimates, shifting
+        the team's median arrival-to-puncture by the same amount. Applies to
+        all scenarios.
+    iqr_multiplier : float
+        k for the fences.
     """
 
     def __init__(self, params, pooled, trials=30, seed=42,
                  onset_known_quantile=0.75, net_delay_target=None,
-                 ivt_given_mt=0.75):
+                 ivt_given_mt=0.75, cap_net_delay=True, iqr_multiplier=1.5):
         self.params = params.copy()
         self.pooled = pooled
         self.trials = trials
         self.seed = seed
         self.onset_target = params['p_known'].quantile(onset_known_quantile)
+
+        # Cap outlying net delays (IVT-only teams)
+        self.net_delay_fences = None
+        self.n_net_delay_capped = 0
+        if cap_net_delay:
+            ivt_only = ~self.params['mt_centre']
+            own = self.params.loc[ivt_only & self.params['net_delay_from_team'],
+                                  'net_delay']
+            q1, q3 = own.quantile(0.25), own.quantile(0.75)
+            low = q1 - iqr_multiplier * (q3 - q1)
+            high = q3 + iqr_multiplier * (q3 - q1)
+            self.net_delay_fences = (low, high)
+            old = self.params['net_delay']
+            new = old.where(~ivt_only, old.clip(low, high))
+            shift = new - old
+            median_atp = np.maximum(np.exp(self.params['atp_mu']) + shift, 1)
+            self.params['atp_mu'] = np.log(median_atp)
+            self.params['net_delay'] = new
+            self.n_net_delay_capped = int((shift != 0).sum())
+
         if net_delay_target is None:
-            own = params[~params['mt_centre'] & params['net_delay_from_team']]
+            own = self.params[~self.params['mt_centre'] &
+                              self.params['net_delay_from_team']]
             net_delay_target = own['net_delay'].quantile(0.25)
         self.net_delay_target = net_delay_target
 
