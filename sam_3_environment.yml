@@ -30,3 +30,4 @@ dependencies:
     - miceforest==6.0.5
     - optuna
     - torch==2.13.0
+    - stroke-outcome==0.1.8
