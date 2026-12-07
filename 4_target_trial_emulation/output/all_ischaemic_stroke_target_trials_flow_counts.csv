@@ -13,11 +13,11 @@ treated_in_bands,58074
 treated_not_in_any_trial_group,3371
 treated_in_trial_groups,54703
 treated_missing_matching_data,0
-treated_no_exact_match,66
-matched_pairs,54637
+treated_no_exact_match,137
+matched_pairs,54566
 trial_groups_defined,39
 trial_groups_with_pairs,34
 untreated_in_bands,285665
 untreated_missing_matching_data,0
 untreated_pool,285665
-distinct_untreated_controls_used,47397
+distinct_untreated_controls_used,47305
