@@ -11,8 +11,9 @@ the target group (infarction and NIHSS > 5) are simulated as follows:
    patients only.
 3. Thrombectomy (eligible only): Bernoulli(p_mt).
 4. Thrombolysis (eligible only), given at the first (IVT) unit:
-   Bernoulli(p_ivt_given_mt) for MT patients (default an assumed 0.75 for
-   all teams; see `ivt_given_mt`) and the team's observed
+   Bernoulli(p_ivt_given_mt) for MT patients (the team's observed
+   proportion, or the pooled one if the team has fewer than `min_n` MT
+   patients; see `ivt_given_mt`), before thrombectomy, and the team's observed
    Bernoulli(p_ivt_given_no_mt) for others.
 5. Times: onset-to-arrival (capped at the arrival window) and
    arrival-to-puncture for MT patients, and onset-to-needle for IVT
@@ -23,11 +24,17 @@ the target group (infarction and NIHSS > 5) are simulated as follows:
 Results are per 1,000 patients in the target group (all arrivals), so
 treatment of patients with unknown onset or later arrival is not included.
 
-Outcomes come from the stroke-outcome continuous model. MT patients are
-LVO; IVT-only patients are LVO with the pooled observed proportion, else
-nLVO. For patients receiving both, stroke-outcome uses whichever treatment
-gives the better outcome. Outcome change is relative to no treatment. The
-good outcome reported for this model is mRS 0-2 (mRS 0-1 is also kept).
+Outcomes come from the stroke-outcome continuous model. Each patient
+has an LVO status that is sampled once and is the same in every scenario,
+so a scenario never changes a patient's stroke type. A team's LVO
+proportion (eligible patients) is fixed at current practice: its
+thrombectomy rate plus, for the rest, the pooled LVO proportion recorded
+among thrombolysis-only patients. Only LVO patients can have thrombectomy
+(probability p_mt / p_lvo), so extra thrombectomy in a scenario goes to
+LVO patients. For patients receiving both, stroke-outcome uses whichever
+treatment gives the better outcome. Outcome change is relative to no
+treatment. The good outcome reported for this model is mRS 0-2 (mRS 0-1
+is also kept).
 
 Net delay (IVT-only teams)
 --------------------------
@@ -46,8 +53,8 @@ Scenarios
 ---------
 * onset: proportion with known onset raised to the upper quartile across
   teams (target group only), if currently lower.
-* mt_rate: thrombectomy rate (eligible patients) raised to the pooled
-  MT-centre rate, if currently lower.
+* mt_rate: thrombectomy rate (eligible patients) raised to the upper
+  quartile across thrombectomy centres, if currently lower.
 * net_delay: net delay at IVT-only teams reduced to a target (default: the
   lower quartile across IVT-only teams with their own estimate), if
   currently higher. Transfer time is unchanged. Applied as a shift of the
@@ -116,7 +123,8 @@ def calculate_mt_parameters(data, transfer_mins,
         Column flagging that the (first) team is a thrombectomy centre.
         A team is an MT centre if at least half its records are flagged.
     min_n : int
-        Minimum patients for a team-level time distribution or net delay;
+        Minimum patients for a team-level time distribution, net delay or
+        proportion of MT patients given IVT;
         below this, pooled values are used.
     min_nihss : int
         Lowest NIHSS included (6 = NIHSS > 5).
@@ -164,6 +172,10 @@ def calculate_mt_parameters(data, transfer_mins,
     pooled['net_delay_ivt_only'] = (
         pooled['median_atp_ivt_only'] - pooled['median_atp_mt_centres'] -
         pooled['median_transfer_ivt_only'])
+    # Observed thrombolysis (at the first unit, before thrombectomy) among
+    # eligible MT patients. Used for teams with fewer than min_n MT patients,
+    # whose own proportion would be too unstable (often 0 or 1).
+    pooled['p_ivt_given_mt'] = ivt[e_mt].mean()
     ivt_not_mt = group[eligible & ivt & ~mt]
     pooled['p_lvo_ivt_only'] = (
         (ivt_not_mt['lvo'] == 1).sum() / ivt_not_mt['lvo'].notna().sum())
@@ -191,7 +203,9 @@ def calculate_mt_parameters(data, transfer_mins,
                'p_within_window': e[k].mean() if k.any() else 0.0,
                'p_mt': m[e].mean() if e.any() else 0.0,
                'p_ivt': i[e].mean() if e.any() else 0.0,
-               'p_ivt_given_mt': i[e & m].mean() if (e & m).any() else 0.0,
+               'p_ivt_given_mt': (i[e & m].mean() if (e & m).sum() >= min_n
+                                  else pooled['p_ivt_given_mt']),
+               'ivt_given_mt_from_team': bool((e & m).sum() >= min_n),
                'p_ivt_given_no_mt': (i[e & ~m].mean()
                                      if (e & ~m).any() else 0.0),
                'mt_n': int((e & m).sum())}
@@ -253,12 +267,17 @@ class ThrombectomyModel:
         Base random seed (common random numbers across scenarios).
     onset_known_quantile : float
         Quantile of teams' p_known used as the onset target.
+    mt_rate_quantile : float
+        Quantile of thrombectomy centres' p_mt used as the thrombectomy rate
+        target (centres show what is achievable with thrombectomy on site).
     net_delay_target : float or None
         Target net delay (minutes) for IVT-only teams. None uses the lower
         quartile of team-level net delays.
     ivt_given_mt : float or None
-        Proportion of MT patients also receiving IVT (at the first unit),
-        applied to all teams. None uses each team's observed proportion.
+        Proportion of MT patients also receiving IVT (at the first unit,
+        before thrombectomy), applied to all teams. None (default) uses each
+        team's observed proportion (pooled where the team has fewer than
+        `min_n` MT patients; see `calculate_mt_parameters`).
     cap_net_delay : bool
         Cap IVT-only teams' net delay at the Tukey fences (Q1 - k*IQR,
         Q3 + k*IQR, k = `iqr_multiplier`) of team-level estimates, shifting
@@ -269,13 +288,19 @@ class ThrombectomyModel:
     """
 
     def __init__(self, params, pooled, trials=30, seed=42,
-                 onset_known_quantile=0.75, net_delay_target=None,
-                 ivt_given_mt=0.75, cap_net_delay=True, iqr_multiplier=1.5):
+                 onset_known_quantile=0.75, mt_rate_quantile=0.75,
+                 net_delay_target=None,
+                 ivt_given_mt=None, cap_net_delay=True, iqr_multiplier=1.5):
         self.params = params.copy()
         self.pooled = pooled
         self.trials = trials
         self.seed = seed
         self.onset_target = params['p_known'].quantile(onset_known_quantile)
+        # Thrombectomy rate target: upper quartile of MT centres' own rates
+        # (rather than their pooled rate), mirroring the onset target, so the
+        # target is a rate that a quarter of centres already achieve.
+        self.mt_rate_target = params.loc[params['mt_centre'], 'p_mt'].quantile(
+            mt_rate_quantile)
 
         # Cap outlying net delays (IVT-only teams)
         self.net_delay_fences = None
@@ -309,6 +334,15 @@ class ThrombectomyModel:
         sigma_cols = [c for c in self.params if c.endswith('_sigma')]
         self.params[sigma_cols] = self.params[sigma_cols].fillna(0)
 
+        # Proportion of eligible patients with LVO, fixed at current
+        # practice: the thrombectomy rate plus, for other eligible patients,
+        # the pooled LVO proportion recorded among thrombolysis-only
+        # patients. Scenarios that raise the thrombectomy rate treat more
+        # of these LVO patients (p_mt / p_lvo is capped at 1).
+        self.params['p_lvo'] = (
+            self.params['p_mt'] +
+            (1 - self.params['p_mt']) * pooled['p_lvo_ivt_only'])
+
         # Untreated cumulative mRS probabilities (columns mRS<=0 ... mRS<=6)
         mrs_dists = outcome_utilities.import_mrs_dists_from_file()
         self.p_cum_untreated = {
@@ -324,7 +358,7 @@ class ThrombectomyModel:
                 p['p_known'] = np.maximum(p['p_known'], self.onset_target)
             elif change == 'mt_rate':
                 p['p_mt'] = np.maximum(
-                    p['p_mt'], self.pooled['mt_rate_mt_centres'])
+                    p['p_mt'], self.mt_rate_target)
             elif change == 'net_delay':
                 reduction = np.where(
                     ~p['mt_centre'],
@@ -344,25 +378,31 @@ class ThrombectomyModel:
         known = rng.random(shape) < row['p_known']
         in_window = rng.random(shape) < row['p_within_window']
         eligible = known & in_window
-        mt = eligible & (rng.random(shape) < row['p_mt'])
+        # LVO status is a property of the patient, sampled once and the same
+        # in every scenario (common random numbers). Only LVO patients can
+        # have thrombectomy, so extra thrombectomy in a scenario goes to LVO
+        # patients and never changes a patient's stroke type.
+        u_mt = rng.random(shape)
         u_ivt = rng.random(shape)
-        ivt = eligible & np.where(mt, u_ivt < row['p_ivt_given_mt'],
-                                  u_ivt < row['p_ivt_given_no_mt'])
         ota = np.minimum(
             rng.lognormal(row['ota_mu'], row['ota_sigma'], shape),
             self.pooled['arrival_window_mins'])
         atp = rng.lognormal(row['atp_mu'], row['atp_sigma'], shape)
         otn = rng.lognormal(row['otn_mu'], row['otn_sigma'], shape)
         otp = ota + atp
-        lvo_if_ivt_only = rng.random(shape) < self.pooled['p_lvo_ivt_only']
-        return dict(n=n, mt=mt, ivt=ivt, otn=otn, otp=otp,
-                    lvo_if_ivt_only=lvo_if_ivt_only)
+        lvo = rng.random(shape) < row['p_lvo']
+        p_mt_given_lvo = (min(row['p_mt'] / row['p_lvo'], 1.0)
+                          if row['p_lvo'] > 0 else 0.0)
+        mt = eligible & lvo & (u_mt < p_mt_given_lvo)
+        ivt = eligible & np.where(mt, u_ivt < row['p_ivt_given_mt'],
+                                  u_ivt < row['p_ivt_given_no_mt'])
+        return dict(n=n, mt=mt, ivt=ivt, otn=otn, otp=otp, lvo=lvo)
 
     def simulate_team(self, row, rng):
         """Simulate `trials` replications of one team's target group."""
         s = self._sample_team(row, rng)
         n, mt, ivt, otn, otp = s['n'], s['mt'], s['ivt'], s['otn'], s['otp']
-        lvo_if_ivt_only = s['lvo_if_ivt_only']
+        lvo = s['lvo']
 
         results = pd.DataFrame(index=pd.RangeIndex(self.trials, name='trial'))
         results['thrombectomy_pct'] = mt.mean(axis=1) * 100
@@ -379,7 +419,7 @@ class ThrombectomyModel:
             return results
         mt_t = mt[treated]
         ivt_t = ivt[treated]
-        stroke_type = np.where(mt_t | lvo_if_ivt_only[treated], 2, 1)
+        stroke_type = np.where(lvo[treated], 2, 1)
         outcome = self.calculate_outcomes(
             stroke_type, ivt_t, np.where(ivt_t, otn[treated], 0.0),
             mt_t, np.where(mt_t, otp[treated], 0.0))

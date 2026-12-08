@@ -1,5 +1,5 @@
 """
-Pathway simulation utilities for SAMueL-3 (thrombolysis only).
+Pathway simulation utilities for SAMueL-3 (thrombolysis and thrombectomy).
 
 Adapted from the SAMueL-2 demo
 (https://github.com/samuel-book/samuel_2_demo), with outcomes calculated
