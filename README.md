@@ -64,14 +64,14 @@ Target trial emulation, matching treated and untreated patients exactly. `trial_
 
 - `01_non_mild_thrombolysis_thrombectomy_target_trial_good_outcome.ipynb`: IVT and MT strategies in non-mild stroke arriving within 6 hours.
 - `02_mild_thrombolysis_by_nihss_1_to_5_target_trial_good_outcome.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours, by individual NIHSS score.
-- `03_target_trials_all_patients_treatments.ipynb`: IVT and MT across all stroke severities, with good outcome, death, length of stay and discharge disability as outcomes, plus sensitivity analyses.
+- `03_target_trials_all_patients_treatments.ipynb`: IVT and MT across all stroke severities, with good outcome, death, discharge disability, length of stay and discharge destination as outcomes, plus sensitivity analyses. Each figure is saved in portrait for the journal and, with a `_landscape` suffix, at 16:9 slide size for presentations (the flow diagram is portrait only).
 
 ### `5_ml_s_learner/`
 
 S-learner analyses: a single outcome model with treatment as a feature, with effects estimated by switching treatment on and off.
 
 - `01_non_mild_thrombolysis_thrombectomy_s_learner_good_outcome.ipynb`: IVT and MT in non-mild stroke arriving within 6 hours.
-- `02_mild_thrombolysis_s_learner_mRS_2.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours.
+- `02_mild_thrombolysis_s_learner_mRS_2.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours. Bootstrap estimates are given overall, by NIHSS score and, for comparison with folders 4 and 6, by onset-to-thrombolysis window (0–180, 180–270 and 270–360 minutes).
 - `03_mild_thrombolysis_s_learner_mRS_2_nihss_detail.ipynb`: as `02`, but the models use the 15 NIHSS item scores in place of the total, to show which deficits affect outcome and where thrombolysis is most effective.
 - `04_mild_moderate_thrombolysis_s_learner_mRS_2_nihss_detail.ipynb`: as `03`, for moderate stroke (NIHSS 6–10) arriving within 4 hours.
 - `05_nihss_over_10_thrombolysis_thrombectomy_s_learner_good_outcome.ipynb`: IVT and MT, and how soon after onset they are given, in stroke with NIHSS > 10 (or a recorded large vessel occlusion) arriving within 6 hours, at stroke teams giving at least 10 thrombectomies.
@@ -88,6 +88,13 @@ Doubly robust causal forest analyses (EconML) of heterogeneous treatment effects
 Side-by-side comparison of the causal methods. No new analysis; results are saved in `output/`.
 
 - `01_non_mild_method_comparison_forest_plot.ipynb`: forest plot of the effect of each IVT and MT strategy (early against late treatment) on good outcome in non-mild stroke arriving within 6 hours, as estimated by target trial emulation, causal forest and S-learner.
+- `02_mild_method_comparison_forest_plot.ipynb`: the same comparison for thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours: forest plots by NIHSS score, and by NIHSS score and onset-to-thrombolysis window (portrait, plus a landscape version for presentations).
+
+### `8_clinical_pathway_simulation/`
+
+Simulation of each stroke team's emergency pathway in England and Wales, replicating the SAMueL-2 hospital improvement model, with outcomes calculated using the `stroke-outcome` package. Helper code is in `pathway_utils/`; results are saved in `output/`.
+
+- `01_pathway_improvement.ipynb`: estimates each team's current pathway from SSNAP data, then the change in thrombolysis use and in discharge disability (mRS), for each team and nationally, with faster arrival-to-scan and scan-to-thrombolysis times, more patients with a known onset time, thrombolysis decisions made as by benchmark teams and earlier arrival by ambulance, alone and combined. Thrombectomy is modelled separately for ischaemic stroke with NIHSS > 5 arriving within 6 hours of known onset.
 
 ### `9_DAGs/`
 
@@ -116,6 +123,10 @@ Figures for presentations: a visual abstract, a pathway infographic, and `stickm
 ### `data/`
 
 Input data: SSNAP-derived datasets (`sam2/`, `sam3/`) and SSNAP annual reports. The patient-level data come from the Sentinel Stroke National Audit Programme (SSNAP) and are not publicly available; access is through the data controller, the Healthcare Quality Improvement Partnership (HQIP). Some files are read with `cryptpandas` (encrypted DataFrames), which needs the corresponding password.
+
+- `sam3/clean_data.ipynb`: cleans the SAMueL-3 extract (2020–2025) and writes `cleaned_data.csv` and `cleaned_data_anon_teams.csv`, the inputs to the analysis notebooks, with a record of the cleaning steps and numbers excluded.
+- `sam3/create_synthetic_data.ipynb`: builds a shareable synthetic version of the cleaned data (in `sam3/synthetic_data/`), with outcomes related to patient characteristics and treatment as in the real data, for demonstrating the S-learner code without access to the real data.
+- `sam2/`: notebooks from the earlier SAMueL-2 data (`01_clean_raw_data.ipynb`, `02_reasoning_behind_clean_raw_data.ipynb`, `select_data_for_models.ipynb`, `thrombolysis_descriptive_stats.ipynb`).
 
 ## Setting up the environment
 
