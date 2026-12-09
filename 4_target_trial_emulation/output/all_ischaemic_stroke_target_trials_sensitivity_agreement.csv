@@ -23,7 +23,7 @@ Unlimited control reuse,discharge_disability,34,34,29,29,0.0
 Cut-off 240 min,outcome_target,34,33,26,26,0.4544522718480737
 Cut-off 240 min,death,34,34,17,19,-0.2821019315553624
 Cut-off 240 min,discharge_disability,34,34,29,30,-0.01229273474543352
-Cut-off 300 min,outcome_target,34,33,26,25,-0.24230267230585012
+Cut-off 300 min,outcome_target,34,33,26,24,-0.24230267230585012
 Cut-off 300 min,death,34,32,17,18,-0.1522683699231271
 Cut-off 300 min,discharge_disability,34,33,29,29,-0.0055959332025818445
 Teams with at least 10 MTs,outcome_target,34,33,26,27,0.3399122807017543

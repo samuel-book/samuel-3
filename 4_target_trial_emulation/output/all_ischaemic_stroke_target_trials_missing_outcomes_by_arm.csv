@@ -1,8 +1,8 @@
 ,n_patients,n_patients,n_missing,n_missing
 arm,treated,untreated,treated,untreated
 outcome,,,,
-death,54566,54566,0,0
-discharge_destination,54566,54566,1,2
-discharge_disability,54566,54566,0,0
-length_of_stay,54566,54566,4,6
-outcome_target,54566,54566,0,0
+death,54565,54565,0,0
+discharge_destination,54565,54565,1,2
+discharge_disability,54565,54565,0,0
+length_of_stay,54565,54565,4,6
+outcome_target,54565,54565,0,0

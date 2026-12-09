@@ -14,7 +14,7 @@ group_id,group_name,n_treated,n_matched,pct_treated_matched
 13,NIHSS 11-15: IVT early + MT early,426,425,99.8
 14,NIHSS 11-15: IVT early + MT late,756,756,100.0
 15,NIHSS 11-15: IVT early + MT late (perfusion),191,191,100.0
-16,NIHSS 11-15: IVT late + MT late,196,196,100.0
+16,NIHSS 11-15: IVT late + MT late,195,195,100.0
 17,NIHSS 11-15: IVT late + MT late (perfusion),82,82,100.0
 18,NIHSS 16-20: IVT early,4207,4187,99.5
 19,NIHSS 16-20: IVT late,752,750,99.7
