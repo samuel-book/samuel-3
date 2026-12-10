@@ -2,7 +2,7 @@
 arm,treated,untreated,treated,untreated
 outcome,,,,
 death,54565,54565,0,0
-discharge_destination,54565,54565,1,2
+discharge_destination,54565,54565,1,0
 discharge_disability,54565,54565,0,0
-length_of_stay,54565,54565,4,6
+length_of_stay,54565,54565,4,0
 outcome_target,54565,54565,0,0
