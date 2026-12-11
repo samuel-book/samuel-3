@@ -12,7 +12,6 @@ Within each folder, notebooks are numbered in the order they are intended to be 
 
 - **`3_SHAP/07`, `09`, `10`, `10a` and `11`:** the patient selection (thrombolysed patients only, or untreated patients only) is applied after the model data are built, so these models are fitted on all patients. The results do not yet describe the population in the notebook titles.
 - **`2_feature_selection/`:** the outputs come from an earlier version of `cleaned_data.csv`, and most notebooks read `../../data/…` rather than `../data/…`. Re-run them after correcting the path.
-- **`data/sam2/`:** two notebooks display patient-level rows or small counts with hospital names. Clear these outputs before sharing.
 
 ## Folders
 

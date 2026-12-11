@@ -16,7 +16,7 @@ Where a number needed in the text is not shown in any output, the text says `[RE
 3. **Governance.**
    - `data/sam2/thrombolysis_descriptive_stats.ipynb` displays 10 rows of patient-level data with hospital names.
    - `data/sam2/02_reasoning…` shows small counts and data-quality rates for named hospitals.
-   - Warnings were added to both (`data/` is not tracked by git).
+   - `data/` is excluded by `.gitignore`, so these notebooks have never been committed. Clear these outputs before sharing the notebooks by any other route.
 4. **Commentary that did not match the outputs.** This was found in the target trial emulation, pathway simulation and thrombectomy notebooks, where values had been re-rounded or did not appear in any output. Each case was corrected or marked `[CHECK]` (see the folder sections).
 5. **Implicit removal step in `data/sam3/clean_data.ipynb`.** The 21,659 records with no valid onset-to-arrival time are removed only through pandas' handling of missing values in a filter. The result is correct, but the code does not show it.
 6. **Throughout:**
@@ -144,7 +144,7 @@ All 14 notebooks use the same template: an XGBoost model (80:20 split), test-set
 
 Backups of the originals were taken before editing.
 
-- **`thrombolysis_descriptive_stats.ipynb` — governance (critical):** the `data.head(10)` output shows 10 rows of patient-level data with hospital names. A warning has been added at the top and above the cell. *Fix:* clear the output and delete the cell. Markdown added: a header, explanations, commentary using the printed summary values, and conclusions.
+- **`thrombolysis_descriptive_stats.ipynb` — governance (critical):** the `data.head(10)` output shows 10 rows of patient-level data with hospital names. *Fix:* clear the output and delete the cell. Markdown added: a header, explanations, commentary using the printed summary values, and conclusions.
 - **`select_data_for_models.ipynb`:** markdown added (header, explanations, conclusions). The notebook prints no counts (`[RESULT NEEDED]`); a heading is written as a code cell comment; the final code cell is empty; the 250-admission team filter is applied to the ML data only (`[CHECK]`).
 - **`temp.ipynb`:** a scratch cell with no study data. A header was added that flags it for deletion; it has no random seed.
 
@@ -250,6 +250,6 @@ These 13 notebooks were already documented to a high standard, with a header (ai
 
 - **01:** not executed, so it has no outputs. A status note with `[RESULT NEEDED]` was added, along with study type, outputs and conclusions. Two terminology errors were corrected: "Modified Ranking Scale" became "Modified Rankin Scale", and the NIHSS description, which gave the range of one item (0–4), now gives the total range (0–42).
 - **02:**
-  - **Governance (important):** outputs show small counts (for example counts of 1 and 2 in the onset-time table) and data-quality percentages for named hospitals. A warning was added at the top.
+  - **Governance (important):** outputs show small counts (for example counts of 1 and 2 in the onset-time table) and data-quality percentages for named hospitals.
   - **Wording:** a personal note ("Mike's comment") was reworded neutrally.
   - **Conclusions:** a conclusions cell with a `[COMMENTARY]` placeholder was added. 22 code cells have no commentary and 9 figures have no captions; these are left for a re-run, because the notebook explores an earlier extract.
