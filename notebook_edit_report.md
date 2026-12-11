@@ -1,15 +1,15 @@
 # Notebook edit report
 
-An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed.** No code cell was edited, deleted or re-run, and no outputs were changed. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
+An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed**, except in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`). There, at the user's request, the patient-selection cells were corrected and the notebooks re-run (see below). No other code cell was edited, deleted or re-run. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
 
 Where a number needed in the text is not shown in any output, the text says `[RESULT NEEDED: …]`. Where something could not be confirmed from the notebook, it says `[CHECK: …]`. Code changes that would fix the issues found are listed here as suggestions; none has been made.
 
 ## Most important findings
 
-1. **SHAP models with the wrong population (critical).**
-   - `3_SHAP/09`, `10`, `10a` and `11` drop untreated patients only after `train_test_split`, so the models are fitted on all patients.
-   - `3_SHAP/07` filters `all_data` after `data` was built, so its "thrombolysed patients only" model uses all 452,115 admissions.
-   - All results in these notebooks need re-running after the fix.
+1. **SHAP models with the wrong population (fixed in code and re-run).**
+   - `3_SHAP/09`, `10`, `10a` and `11` dropped treated patients only after `train_test_split`, so the models were fitted on all patients.
+   - `3_SHAP/07` filtered `all_data` after `data` was built, so its "thrombolysed patients only" model used all 452,115 admissions.
+   - The cell order and data path were corrected in all five, which were then re-run, and their commentary was updated (see the `3_SHAP` section). These are the only code changes in this pass.
 2. **Stale feature-selection outputs.**
    - All twelve `2_feature_selection` notebooks were run on an earlier version of `cleaned_data.csv` (71 or 72 variables against the current 74).
    - Ten of them also read `../../data/…`, which points outside the repository.
@@ -82,19 +82,23 @@ All 14 notebooks use the same template: an XGBoost model (80:20 split), test-set
 
 **Discrepancies between commentary and results:** none before (there was no commentary). One title did not match the code (`12`, see above).
 
-**Critical issues flagged but not fixed (code):**
+**Critical issues fixed in code (at the user's request, after the markdown pass):**
 
-1. **`09`, `10`, `10a`, `11`: the untreated-patient restriction is not applied to the model.** The cell `data = data[(data['thrombolysis'] != 1) & (data['thrombectomy'] != 1)]` runs after `train_test_split`, so `X_train` and `X_test` still contain treated patients. These models describe all patients, without treatment-timing features. The notebooks now carry a warning above the exclusion cell, and their titles and conclusions say so. *Fix:* move the exclusion cell above the cell that defines the outcome and splits the data, then re-run.
-2. **`07`: the thrombolysed-only restriction is not applied to the model.** The cell filters `all_data` after `data` has been built from it, so the model is fitted on all 452,115 admissions, with outcome 1 = recorded haemorrhage and 0 = everyone else. The AUC (0.8976) and SHAP plot (dominated by onset-to-arrival time and stroke type) reflect who was thrombolysed. *Fix:* replace the cell with:
-   ```python
-   data = data[data['thrombolysis'] == 1].copy()
-   data['thrombolysis_induced_haemorrhage'] = data['thrombolysis_induced_haemorrhage'].fillna(0)
-   ```
-   Then re-run. Note: an aggregate check of the current `cleaned_data.csv` (no row-level output) shows that `thrombolysis_induced_haemorrhage` has no missing values, and is coded 1 for 1,431 admissions without thrombolysis. Check this coding in `data/sam3/clean_data.ipynb`.
+1. **`09`, `10`, `10a`, `11`: the untreated-patient restriction was not applied to the model.** The exclusion cell ran after `train_test_split`, so the models used all patients.
+   - *Fixed:* the exclusion cell now runs before the split, and prints the counts.
+   - *Result:* 60,719 treated patients are removed, leaving 377,163 untreated patients.
+   - *New test-set AUCs:* 0.8877 (`09`, previously 0.8802), 0.8759 (`10`, previously 0.8668), 0.8218 (`10a`, previously 0.8146), 0.7995 (`11`, previously 0.7880). The feature rankings change little.
+2. **`07`: the thrombolysed-only restriction was not applied to the model.** The cell filtered `all_data` after `data` had been built from it, so the model used all 452,115 admissions, and the AUC (0.8976) reflected who was thrombolysed.
+   - *Fixed:* the cell now filters `data` and prints the counts.
+   - *Result:* 55,293 thrombolysed patients, 5,515 with a recorded haemorrhage.
+   - *New test-set AUC:* 0.6110, a weak model. Stroke team is now the strongest feature, which suggests that the recording of haemorrhage differs between teams.
+   - Note: an aggregate check of the current `cleaned_data.csv` (no row-level output) shows that `thrombolysis_induced_haemorrhage` has no missing values, and is coded 1 for 1,431 admissions without thrombolysis. Check this coding in `data/sam3/clean_data.ipynb`.
 
 **Other issues flagged but not fixed:**
 
-3. **Input path.** All except `02a` and `10a` read `../../data/sam3/cleaned_data.csv`, which is outside the repository. *Fix:* `../data/sam3/cleaned_data.csv`, then re-run.
+3. **Input path.** All notebooks except `02a` and `10a` read `../../data/sam3/cleaned_data.csv`, which is outside the repository.
+   - *Fixed* in `07`, `09`, `10` and `11`, which were re-run. Their admission counts are unchanged (452,863 and 452,115).
+   - *Still to fix* in `01` to `06`, `08` and `12`: change to `../data/sam3/cleaned_data.csv`, then re-run.
 4. **SHAP values are on the log-odds scale with no interpretable-scale conversion.** The markdown explains how to convert. *Suggested code* (new cell below each plot): `odds_multiplier = np.exp(shap_values)`, and for the team chart a second axis: `ax2 = ax.secondary_yaxis('right', functions=(np.exp, np.log)); ax2.set_ylabel('Odds multiplier')`.
 5. **Calibration is not assessed, and `scale_pos_weight` distorts the predicted probabilities.** Suggest a calibration plot (`sklearn.calibration.calibration_curve`) on the test set, or fitting without class weights for the SHAP analysis.
 6. **No confidence intervals for the AUC or other metrics.** Suggest a bootstrap of the test set.
@@ -108,7 +112,7 @@ All 14 notebooks use the same template: an XGBoost model (80:20 split), test-set
 
 **Study-type checks (prediction/ML) missing:** calibration; CIs; class balance; subgroup performance (fairness) by sex, age and ethnicity; missing data per feature. SHAP outputs are now described as model behaviour, not causal effects.
 
-**Aims not fully addressed:** `07`, `09`, `10`, `10a` and `11` do not meet their stated population aims until they are corrected and re-run.
+**Aims not fully addressed:** none for population. After the fixes, `07`, `09`, `10`, `10a` and `11` model their stated populations. Their commentary was rewritten for the new outputs, with ethnicity and team values read from the figures and marked as such.
 
 **Open placeholders:** `[RESULT NEEDED]` for training and test sizes and outcome counts, and for the numbers analysed in `04`, `05`, `06`, `08` and `12`; `[CHECK]` for ethnic group sizes, the input path, the team-average centring and the bugs above.
 

@@ -8,9 +8,8 @@ Unless stated otherwise, a **good outcome** is a discharge modified Rankin Scale
 
 Within each folder, notebooks are numbered in the order they are intended to be run.
 
-**Notebook review (December 2026).** Every notebook has been through a markdown-only edit pass against `prompts/notebook_prompt.md`. Each now has a header (aims, study type, population, inputs and outputs), explanations, commentary that matches the outputs, suggested figure captions and conclusions. Problems found in the code or outputs were not fixed; they are listed, with suggested code, in [`notebook_edit_report.md`](notebook_edit_report.md). Text marked `[CHECK: …]` or `[RESULT NEEDED: …]` in a notebook still needs attention. The main problems are:
+**Notebook review (December 2026).** Every notebook has been through a markdown-only edit pass against `prompts/notebook_prompt.md`. Each now has a header (aims, study type, population, inputs and outputs), explanations, commentary that matches the outputs, suggested figure captions and conclusions. Apart from a fix to the patient selection in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`), which were then re-run, problems found in the code or outputs were not fixed; they are listed, with suggested code, in [`notebook_edit_report.md`](notebook_edit_report.md). Text marked `[CHECK: …]` or `[RESULT NEEDED: …]` in a notebook still needs attention. The main remaining problem is:
 
-- **`3_SHAP/07`, `09`, `10`, `10a` and `11`:** the patient selection (thrombolysed patients only, or untreated patients only) is applied after the model data are built, so these models are fitted on all patients. The results do not yet describe the population in the notebook titles.
 - **`2_feature_selection/`:** the outputs come from an earlier version of `cleaned_data.csv`, and most notebooks read `../../data/…` rather than `../data/…`. Re-run them after correcting the path.
 
 ## Folders
@@ -55,9 +54,9 @@ Outcome and treatment-use models explained with SHAP values.
 - `04_shap_mrs_3_5_all_patients_survivers.ipynb`: mRS 3–5 at discharge, all surviving patients.
 - `05_thrombolysis_use_all_patients.ipynb`: use of thrombolysis.
 - `06_thrombectomy_use_all_patients.ipynb`: use of thrombectomy.
-- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage, intended for patients who received thrombolysis (the current outputs use all patients; see the review note above).
+- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage, in patients who received thrombolysis.
 - `08_shap_los_all_patients.ipynb`: length of stay, all patients.
-- `09_shap_survival_untreated_patients.ipynb`: survival, untreated patients (the current outputs for `09` to `11` use all patients; see the review note above).
+- `09_shap_survival_untreated_patients.ipynb`: survival, untreated patients.
 - `10_shap_mrs_0_2_untreated_patients.ipynb`: mRS 0–2 at discharge, untreated patients.
 - `10a_shap_good_outcome_untreated_patients.ipynb`: good outcome at discharge, untreated patients.
 - `11_shap_mrs_3_5_untreated_patients.ipynb`: mRS 3–5 at discharge, untreated patients.
