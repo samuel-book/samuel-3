@@ -1,6 +1,6 @@
 # Notebook edit report
 
-An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed**, except in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`). There, at the user's request, the patient-selection cells were corrected and the notebooks re-run (see below). No other code cell was edited, deleted or re-run. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
+An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed**, except in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`). There, at the user's request, the patient-selection cells were corrected and the notebooks re-run (see below). The only other code change is the data path (`../../data/…` corrected to `../data/…`) in eighteen notebooks in `2_feature_selection` and `3_SHAP`, which were not re-run. No other code cell was edited, deleted or re-run. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
 
 Where a number needed in the text is not shown in any output, the text says `[RESULT NEEDED: …]`. Where something could not be confirmed from the notebook, it says `[CHECK: …]`. Code changes that would fix the issues found are listed here as suggestions; none has been made.
 
@@ -9,10 +9,10 @@ Where a number needed in the text is not shown in any output, the text says `[RE
 1. **SHAP models with the wrong population (fixed in code and re-run).**
    - `3_SHAP/09`, `10`, `10a` and `11` dropped treated patients only after `train_test_split`, so the models were fitted on all patients.
    - `3_SHAP/07` filtered `all_data` after `data` was built, so its "thrombolysed patients only" model used all 452,115 admissions.
-   - The cell order and data path were corrected in all five, which were then re-run, and their commentary was updated (see the `3_SHAP` section). These are the only code changes in this pass.
+   - The cell order and data path were corrected in all five, which were then re-run, and their commentary was updated (see the `3_SHAP` section). Apart from correcting the data path in other notebooks (item 2), these are the only code changes in this pass.
 2. **Stale feature-selection outputs.**
    - All twelve `2_feature_selection` notebooks were run on an earlier version of `cleaned_data.csv` (71 or 72 variables against the current 74).
-   - Ten of them also read `../../data/…`, which points outside the repository.
+   - Ten of them also read `../../data/…`, which points outside the repository. The path has now been corrected (in these ten and in eight `3_SHAP` notebooks), but none of these eighteen notebooks has been re-run.
 3. **Governance.**
    - `data/sam2/thrombolysis_descriptive_stats.ipynb` displays 10 rows of patient-level data with hospital names.
    - `data/sam2/02_reasoning…` shows small counts and data-quality rates for named hospitals.
@@ -38,7 +38,7 @@ All twelve notebooks use the same template: single-feature XGBoost models, then 
 
 **Issues flagged but not fixed (code):**
 
-1. **Input path and stale outputs (all 12 notebooks).** `01` to `07`, `08_…_less_3`, `09` and `11` read `../../data/sam3/cleaned_data.csv`, which from `2_feature_selection/` points outside the repository; `08_…_or_not_worse` and `10` read the correct `../data/sam3/cleaned_data.csv`. Neither group matches the current data. The current `cleaned_data.csv` has 74 variables (77 columns with the random features). The first group shows 74 columns (71 variables, without `thrombectomy_centre`, `MT_transfer_unit` or `thrombectomy_centre_dynamic`), and the second shows 75 (72 variables, with `thrombectomy_centre` only). All outputs therefore predate the current cleaned data. The patient counts (452,863) are unchanged. *Suggested change:* `all_data = pd.read_csv("../data/sam3/cleaned_data.csv", low_memory=False)` in every notebook, then re-run all of them.
+1. **Input path and stale outputs (all 12 notebooks).** `01` to `07`, `08_…_less_3`, `09` and `11` read `../../data/sam3/cleaned_data.csv`, which from `2_feature_selection/` points outside the repository; `08_…_or_not_worse` and `10` read the correct `../data/sam3/cleaned_data.csv`. Neither group matches the current data. The current `cleaned_data.csv` has 74 variables (77 columns with the random features). The first group shows 74 columns (71 variables, without `thrombectomy_centre`, `MT_transfer_unit` or `thrombectomy_centre_dynamic`), and the second shows 75 (72 variables, with `thrombectomy_centre` only). All outputs therefore predate the current cleaned data. The patient counts (452,863) are unchanged. *Path fixed:* the ten notebooks now read `../data/sam3/cleaned_data.csv`. They have not been re-run, so their outputs are still stale. *Still to do:* re-run all twelve.
 2. **Random features have no seed.** `np.random.rand`, `np.random.binomial` and `np.random.randint` are called without a seed, so results involving the random features differ on each run. *Suggested change:* add `rng = np.random.default_rng(42)` and use `rng.random(n)`, `rng.binomial(1, 0.5, n)` and `rng.integers(1, 11, n)`.
 3. **"95% CI" is not a confidence interval.** It is the 2.5th and 97.5th percentiles of five fold results, which is close to the range across folds. The markdown now says so. *Suggested change:* rename the columns to `fold_min` and `fold_max`, or report the mean ± 1.96 × SD / √5 and call it an approximate CI.
 4. **Feature selection is evaluated on the same folds used to choose features.** This is acceptable for ranking, and the markdown says so, but the AUC/R² values are optimistic.
@@ -96,9 +96,9 @@ All 14 notebooks use the same template: an XGBoost model (80:20 split), test-set
 
 **Other issues flagged but not fixed:**
 
-3. **Input path.** All notebooks except `02a` and `10a` read `../../data/sam3/cleaned_data.csv`, which is outside the repository.
+3. **Input path.** Before this pass, all notebooks except `02a` and `10a` read `../../data/sam3/cleaned_data.csv`, which is outside the repository.
    - *Fixed* in `07`, `09`, `10` and `11`, which were re-run. Their admission counts are unchanged (452,863 and 452,115).
-   - *Still to fix* in `01` to `06`, `08` and `12`: change to `../data/sam3/cleaned_data.csv`, then re-run.
+   - *Fixed but not re-run* in `01` to `06`, `08` and `12`: they now read `../data/sam3/cleaned_data.csv`. Their outputs still come from the earlier run, and the `[CHECK]` notes say so. *Still to do:* re-run them.
 4. **SHAP values are on the log-odds scale with no interpretable-scale conversion.** The markdown explains how to convert. *Suggested code* (new cell below each plot): `odds_multiplier = np.exp(shap_values)`, and for the team chart a second axis: `ax2 = ax.secondary_yaxis('right', functions=(np.exp, np.log)); ax2.set_ylabel('Odds multiplier')`.
 5. **Calibration is not assessed, and `scale_pos_weight` distorts the predicted probabilities.** Suggest a calibration plot (`sklearn.calibration.calibration_curve`) on the test set, or fitting without class weights for the SHAP analysis.
 6. **No confidence intervals for the AUC or other metrics.** Suggest a bootstrap of the test set.
