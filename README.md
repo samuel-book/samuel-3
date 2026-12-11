@@ -8,6 +8,12 @@ Unless stated otherwise, a **good outcome** is a discharge modified Rankin Scale
 
 Within each folder, notebooks are numbered in the order they are intended to be run.
 
+**Notebook review (December 2026).** Every notebook has been through a markdown-only edit pass against `prompts/notebook_prompt.md`. Each now has a header (aims, study type, population, inputs and outputs), explanations, commentary that matches the outputs, suggested figure captions and conclusions. Problems found in the code or outputs were not fixed; they are listed, with suggested code, in [`notebook_edit_report.md`](notebook_edit_report.md). Text marked `[CHECK: …]` or `[RESULT NEEDED: …]` in a notebook still needs attention. The main problems are:
+
+- **`3_SHAP/07`, `09`, `10`, `10a` and `11`:** the patient selection (thrombolysed patients only, or untreated patients only) is applied after the model data are built, so these models are fitted on all patients. The results do not yet describe the population in the notebook titles.
+- **`2_feature_selection/`:** the outputs come from an earlier version of `cleaned_data.csv`, and most notebooks read `../../data/…` rather than `../data/…`. Re-run them after correcting the path.
+- **`data/sam2/`:** two notebooks display patient-level rows or small counts with hospital names. Clear these outputs before sharing.
+
 ## Folders
 
 ### `1_descriptive_stats/`
@@ -50,9 +56,9 @@ Outcome and treatment-use models explained with SHAP values.
 - `04_shap_mrs_3_5_all_patients_survivers.ipynb`: mRS 3–5 at discharge, all surviving patients.
 - `05_thrombolysis_use_all_patients.ipynb`: use of thrombolysis.
 - `06_thrombectomy_use_all_patients.ipynb`: use of thrombectomy.
-- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage, in patients who received thrombolysis.
+- `07_thrombolysis_induced_haemorrhages.ipynb`: thrombolysis-induced haemorrhage, intended for patients who received thrombolysis (the current outputs use all patients; see the review note above).
 - `08_shap_los_all_patients.ipynb`: length of stay, all patients.
-- `09_shap_survival_untreated_patients.ipynb`: survival, untreated patients.
+- `09_shap_survival_untreated_patients.ipynb`: survival, untreated patients (the current outputs for `09` to `11` use all patients; see the review note above).
 - `10_shap_mrs_0_2_untreated_patients.ipynb`: mRS 0–2 at discharge, untreated patients.
 - `10a_shap_good_outcome_untreated_patients.ipynb`: good outcome at discharge, untreated patients.
 - `11_shap_mrs_3_5_untreated_patients.ipynb`: mRS 3–5 at discharge, untreated patients.
@@ -110,23 +116,26 @@ The folder also holds `def_calculate_real_probability.py`, a helper function use
 
 ### `guidelines/`
 
-Reporting guideline checklists in Markdown (STROBE, RECORD, TARGET, TRIPOD, TRIPOD+AI), used to check the notebooks and papers.
+Reporting guideline checklists in Markdown (STROBE, RECORD, TARGET, TRIPOD, TRIPOD+AI), used to check the notebooks and papers (also bundled in `guidelines.zip`).
 
 ### `prompts/`
 
-Prompts used with AI assistants for writing notebooks (`notebook_prompt.md`) and papers (`clinical_data_science_paper_prompt.md`). Older versions are in `prompts.md` and `jupyter_prompt.md` in the top-level folder.
+Prompts used with AI assistants for writing notebooks (`notebook_prompt.md`) and papers (`clinical_data_science_paper_prompt.md`).
 
 ### `misc/`
 
-Figures for presentations: a visual abstract, a pathway infographic, and `stickmen.ipynb`, which draws the stick-figure images.
+Figures for presentations: a visual abstract, a pathway infographic, patient and public involvement (PPI) images, and `stickmen.ipynb`, which draws the stick-figure infographic of recovery with thrombolysis and thrombectomy by time to treatment.
 
 ### `data/`
 
-Input data: SSNAP-derived datasets (`sam2/`, `sam3/`) and SSNAP annual reports. The patient-level data come from the Sentinel Stroke National Audit Programme (SSNAP) and are not publicly available; access is through the data controller, the Healthcare Quality Improvement Partnership (HQIP). Some files are read with `cryptpandas` (encrypted DataFrames), which needs the corresponding password.
+Input data: SSNAP-derived datasets (`sam2/`, `sam3/`) and SSNAP annual reports. The patient-level data come from the Sentinel Stroke National Audit Programme (SSNAP) and are not publicly available; access is through the data controller, the Healthcare Quality Improvement Partnership (HQIP). The environment includes `cryptpandas` for reading encrypted DataFrames, although none of the current notebooks uses it.
 
 - `sam3/clean_data.ipynb`: cleans the SAMueL-3 extract (2020–2025) and writes `cleaned_data.csv` and `cleaned_data_anon_teams.csv`, the inputs to the analysis notebooks, with a record of the cleaning steps and numbers excluded.
 - `sam3/create_synthetic_data.ipynb`: builds a shareable synthetic version of the cleaned data (in `sam3/synthetic_data/`), with outcomes related to patient characteristics and treatment as in the real data, for demonstrating the S-learner code without access to the real data.
-- `sam2/`: notebooks from the earlier SAMueL-2 data (`01_clean_raw_data.ipynb`, `02_reasoning_behind_clean_raw_data.ipynb`, `select_data_for_models.ipynb`, `thrombolysis_descriptive_stats.ipynb`).
+- `sam2/`: notebooks from the earlier SAMueL-2 data (`01_clean_raw_data.ipynb`, `02_reasoning_behind_clean_raw_data.ipynb`, `select_data_for_models.ipynb`, `thrombolysis_descriptive_stats.ipynb`, and `temp.ipynb`, a scratch file that can be deleted). These are not used by the SAMueL-3 analyses.
+- `geography/`: travel-time matrices, 2025 admission estimates by LSOA, and boundary files used by `1_descriptive_stats/03a` and `03b`.
+
+The `data/` folder is excluded from the git repository (see `.gitignore`), apart from a few files added explicitly.
 
 ## Setting up the environment
 
