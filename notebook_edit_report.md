@@ -18,7 +18,7 @@ Where a number needed in the text is not shown in any output, the text says `[RE
    - `data/sam2/02_reasoning…` shows small counts and data-quality rates for named hospitals.
    - `data/` is excluded by `.gitignore`, so these notebooks have never been committed. Clear these outputs before sharing the notebooks by any other route.
 4. **Commentary that did not match the outputs.** This was found in the target trial emulation, pathway simulation and thrombectomy notebooks, where values had been re-rounded or did not appear in any output. Each case was corrected or marked `[CHECK]` (see the folder sections).
-5. **Implicit removal step in `data/sam3/clean_data.ipynb`.** The 21,659 records with no valid onset-to-arrival time are removed only through pandas' handling of missing values in a filter. The result is correct, but the code does not show it.
+5. **Implicit removal step in `data/sam3/clean_data.ipynb` (fixed in code).** The 21,659 records with no valid onset-to-arrival time were removed only through pandas' handling of missing values in a filter. The filter now states the rule explicitly (onset known and onset-to-arrival time missing) in the cleaning cell and in the two cells that replay it for the flow counts. The notebook was not re-run; the existing outputs show that the explicit rule removes the same records.
 6. **Throughout:**
    - Figures have titles in the code; captions are now given in the markdown.
    - Log-odds results lack systematic odds-ratio conversions, except in `5_ml_s_learner/01`.
@@ -244,7 +244,10 @@ These 13 notebooks were already documented to a high standard, with a header (ai
 - **`clean_data.ipynb`:**
   - **Markdown added:** a full header (aims, study type, unit, data, inputs, outputs, governance); commentary on the thrombectomy-centre merge and the dynamic thrombectomy-centre flag; conclusions; corrected headings ("haemorrage", "anomysied").
   - **Flagged:**
-    - The removal of 21,659 records with "onset known but no valid onset-to-arrival time" happens implicitly: pandas `NA < 0` gives `NA`, and rows with a missing filter value are dropped. The flow-replay cell says so, but the cleaning cell (`new_cleaned_data = …[~((… < 0) & (onset_known == 1))]`) reads as if it removes only negative times. *Suggested:* make it explicit: `new_cleaned_data = new_cleaned_data[~((new_cleaned_data['onset_known'] == 1) & new_cleaned_data['onset_to_arrival_time'].isna())]`.
+    - The removal of 21,659 records with "onset known but no valid onset-to-arrival time" happened implicitly: pandas `NA < 0` gives `NA`, and rows with a missing filter value are dropped, so the cleaning cell (`new_cleaned_data = …[~((… < 0) & (onset_known == 1))]`) read as if it removed only negative times.
+      - *Fixed:* the cleaning cell and the two flow-count cells now use `(onset_known == 1).fillna(False) & onset_to_arrival_time.isna()`, and the "Remove patients" markdown lists each removal step.
+      - *Difference:* the old and new filters differ only for records with both onset type and onset-to-arrival time missing (the old filter removed them; the new one keeps them). The existing output shows that all 21,659 removed records have onset recorded as known, so the cleaned data are unchanged.
+      - *Not re-run*, because re-running rewrites `cleaned_data.csv`. Re-run when convenient to refresh the outputs.
     - There are 25 thrombectomy centres in the 2025 hospital list but 26 to 28 by the dynamic definition (`[CHECK]`).
     - Pre-2020 records are removed only incidentally (`[CHECK]`, already present).
     - The year table shows counts of 1 and 2 (small counts; already noted in the notebook).

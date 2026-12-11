@@ -1,41 +1,41 @@
 scenario,outcome,groups,same_direction,significant_primary,significant_sensitivity,median_change
-Exact NIHSS,outcome_target,34,32,28,27,-0.12698620971687635
-Exact NIHSS,death,34,34,18,18,-0.3685225116861264
-Exact NIHSS,discharge_disability,34,33,29,33,3.276039050387203e-05
-More covariates,outcome_target,34,34,28,25,-0.44133808479691705
-More covariates,death,34,32,18,19,-0.16019326695551234
-More covariates,discharge_disability,34,34,29,28,0.021404601338128548
-Known onset,outcome_target,34,33,28,23,-1.2033687236462187
-Known onset,death,34,33,18,13,0.015230124152040336
-Known onset,discharge_disability,34,32,29,27,0.04231745527087605
-LVO (MT groups),outcome_target,24,23,19,10,4.86313102816181
-LVO (MT groups),death,24,23,14,8,-6.027817074871017
-LVO (MT groups),discharge_disability,24,24,20,16,-0.25103795494329073
-Landmark 1 day,outcome_target,34,34,28,28,0.045837878504356944
-Landmark 1 day,death,34,34,18,18,-0.030076060755573675
-Landmark 1 day,discharge_disability,34,33,29,29,-0.0022920556996680053
-Controls reused up to 3 times,outcome_target,34,33,28,25,-0.37690035436054803
-Controls reused up to 3 times,death,34,33,18,18,0.00386040765904877
-Controls reused up to 3 times,discharge_disability,34,33,29,29,0.003826005386713058
-Unlimited control reuse,outcome_target,34,33,28,25,-0.25166162025868033
-Unlimited control reuse,death,34,33,18,20,-0.0038604076590488257
-Unlimited control reuse,discharge_disability,34,33,29,29,0.00015441630636195414
-Cut-off 240 min,outcome_target,34,33,28,26,0.3846501734366701
-Cut-off 240 min,death,34,33,18,22,0.2939660429353823
-Cut-off 240 min,discharge_disability,34,33,29,30,-0.007357049653421849
-Cut-off 300 min,outcome_target,34,34,28,25,-0.17338566977535663
-Cut-off 300 min,death,34,31,18,18,0.5249440026931338
-Cut-off 300 min,discharge_disability,34,33,29,29,0.0064927730551154195
-Teams with at least 10 MTs,outcome_target,34,34,28,24,-0.6580233954590096
-Teams with at least 10 MTs,death,34,33,18,17,-0.2825309887288653
-Teams with at least 10 MTs,discharge_disability,34,33,29,29,3.491685222616059e-05
-Outcome: mRS 0-2 only,outcome_target,34,33,28,27,-0.1961155884182766
-Outcome: mRS 0-1 or no worse than pre-stroke,outcome_target,34,33,28,20,-5.743098077129659
-Outcome: mRS 0-3 or no worse than pre-stroke,outcome_target,34,34,28,26,2.891109168917845
-Without age,outcome_target,34,33,28,29,0.7293805919109406
-Without age,death,34,33,18,21,-2.2972565242398013
-Without age,discharge_disability,34,33,29,32,-0.07173651717912816
-Without pre-stroke mRS,outcome_target,34,31,28,19,-5.113042210848551
-Without pre-stroke mRS,death,34,33,18,21,-0.6282454661269372
-Without pre-stroke mRS,discharge_disability,34,33,29,32,-0.09762317059687425
-Survivors,length_of_stay,34,29,14,18,-5.137665460299768
+Exact NIHSS,outcome_target,34,31,22,25,1.666809910524401
+Exact NIHSS,death,34,31,19,13,-0.6456289851788432
+Exact NIHSS,discharge_disability,34,30,28,28,-0.05492017393037521
+More covariates,outcome_target,34,33,22,22,-0.22596043655130105
+More covariates,death,34,32,19,16,-0.05842925937896437
+More covariates,discharge_disability,34,33,28,25,0.004353476136851747
+Known onset,outcome_target,34,33,22,18,-0.34217678363072335
+Known onset,death,34,32,19,18,-0.700445629107521
+Known onset,discharge_disability,34,33,28,22,0.00534666008309273
+LVO (MT groups),outcome_target,24,22,14,9,7.601431630284379
+LVO (MT groups),death,24,21,12,2,-9.49034651333075
+LVO (MT groups),discharge_disability,24,21,19,14,-0.4901923712164677
+Landmark 1 day,outcome_target,34,34,22,22,0.07033362390238285
+Landmark 1 day,death,34,34,19,17,-0.027507274455580877
+Landmark 1 day,discharge_disability,34,34,28,27,-0.004234820851084049
+Controls used once only,outcome_target,34,33,22,24,0.31617913297228206
+Controls used once only,death,34,32,19,22,0.00995222929936368
+Controls used once only,discharge_disability,34,33,28,25,0.0011517076981540954
+Unlimited control reuse,outcome_target,34,33,22,21,1.1817283976473054
+Unlimited control reuse,death,34,31,19,16,-0.14555573101867259
+Unlimited control reuse,discharge_disability,34,33,28,27,-0.01655941063745358
+Cut-off 240 min,outcome_target,34,32,22,24,1.2903361786654548
+Cut-off 240 min,death,34,30,19,18,0.11679458575572266
+Cut-off 240 min,discharge_disability,34,31,28,27,-0.04147327652479187
+Cut-off 300 min,outcome_target,34,31,22,24,0.43342501380777865
+Cut-off 300 min,death,34,30,19,16,0.13291731415495944
+Cut-off 300 min,discharge_disability,34,33,28,26,-0.006458476780478256
+Teams with at least 10 MTs,outcome_target,34,33,22,22,0.8204710098093049
+Teams with at least 10 MTs,death,34,32,19,18,0.0
+Teams with at least 10 MTs,discharge_disability,34,32,28,27,-0.02864863995367317
+Outcome: mRS 0-2 only,outcome_target,34,33,22,21,-0.08417508417508479
+Outcome: mRS 0-1 or no worse than pre-stroke,outcome_target,34,32,22,11,-4.311229908659633
+Outcome: mRS 0-3 or no worse than pre-stroke,outcome_target,34,31,22,23,3.40797156383828
+Without age,outcome_target,34,32,22,24,1.9541735337510282
+Without age,death,34,32,19,18,-1.3149438423161044
+Without age,discharge_disability,34,31,28,29,-0.10218024295367387
+Without pre-stroke mRS,outcome_target,34,32,22,10,-3.982317215396924
+Without pre-stroke mRS,death,34,32,19,19,-0.6734095400008293
+Without pre-stroke mRS,discharge_disability,34,30,28,30,-0.227880510845394
+Survivors,length_of_stay,34,28,11,13,-4.5924767001426625
