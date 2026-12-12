@@ -1,6 +1,6 @@
 # Notebook edit report
 
-An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed**, except in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`). There, at the user's request, the patient-selection cells were corrected and the notebooks re-run (see below). The only other code change is the data path (`../../data/…` corrected to `../data/…`) in eighteen notebooks in `2_feature_selection` and `3_SHAP`, which were not re-run. No other code cell was edited, deleted or re-run. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
+An EDIT pass over every notebook, following `prompts/notebook_prompt.md` (December 2026). **Only markdown cells were changed**, except in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`). There, at the user's request, the patient-selection cells were corrected and the notebooks re-run (see below). The only other code change is the data path (`../../data/…` corrected to `../data/…`) in eighteen notebooks in `2_feature_selection` and `3_SHAP`. The twelve `2_feature_selection` notebooks and the summary plot notebook have since been re-run; the eight `3_SHAP` notebooks have not. No other code cell was edited, deleted or re-run. Each notebook was brought towards the target structure: a header (title, summary, aims, study type, unit of analysis, data and population, inputs, outputs), an explanation above each block of code, a commentary below each output that uses the numbers shown, and a concluding cell.
 
 Where a number needed in the text is not shown in any output, the text says `[RESULT NEEDED: …]`. Where something could not be confirmed from the notebook, it says `[CHECK: …]`. Code changes that would fix the issues found are listed here as suggestions; none has been made.
 
@@ -10,9 +10,10 @@ Where a number needed in the text is not shown in any output, the text says `[RE
    - `3_SHAP/09`, `10`, `10a` and `11` dropped treated patients only after `train_test_split`, so the models were fitted on all patients.
    - `3_SHAP/07` filtered `all_data` after `data` was built, so its "thrombolysed patients only" model used all 452,115 admissions.
    - The cell order and data path were corrected in all five, which were then re-run, and their commentary was updated (see the `3_SHAP` section). Apart from correcting the data path in other notebooks (item 2), these are the only code changes in this pass.
-2. **Stale feature-selection outputs.**
-   - All twelve `2_feature_selection` notebooks were run on an earlier version of `cleaned_data.csv` (71 or 72 variables against the current 74).
-   - Ten of them also read `../../data/…`, which points outside the repository. The path has now been corrected (in these ten and in eight `3_SHAP` notebooks), but none of these eighteen notebooks has been re-run.
+2. **Stale feature-selection outputs (fixed and re-run).**
+   - All twelve `2_feature_selection` notebooks had been run on an earlier version of `cleaned_data.csv` (71 or 72 variables against the current 74), and ten of them read `../../data/…`, which points outside the repository.
+   - The path was corrected and all twelve, plus `90_plot_feature_selection`, were re-run on the current data (77 columns, 452,863 admissions). For every outcome the single-feature results and the forward-selection order and scores are unchanged up to the point where a random feature is first chosen. After that the order differs slightly, because the random features have no seed (see the `2_feature_selection` section). The commentary was updated to the new outputs.
+   - The path was also corrected in eight `3_SHAP` notebooks (`01` to `06`, `08`, `12`), which have not been re-run.
 3. **Governance.**
    - `data/sam2/thrombolysis_descriptive_stats.ipynb` displays 10 rows of patient-level data with hospital names.
    - `data/sam2/02_reasoning…` shows small counts and data-quality rates for named hospitals.
@@ -38,8 +39,8 @@ All twelve notebooks use the same template: single-feature XGBoost models, then 
 
 **Issues flagged but not fixed (code):**
 
-1. **Input path and stale outputs (all 12 notebooks).** `01` to `07`, `08_…_less_3`, `09` and `11` read `../../data/sam3/cleaned_data.csv`, which from `2_feature_selection/` points outside the repository; `08_…_or_not_worse` and `10` read the correct `../data/sam3/cleaned_data.csv`. Neither group matches the current data. The current `cleaned_data.csv` has 74 variables (77 columns with the random features). The first group shows 74 columns (71 variables, without `thrombectomy_centre`, `MT_transfer_unit` or `thrombectomy_centre_dynamic`), and the second shows 75 (72 variables, with `thrombectomy_centre` only). All outputs therefore predate the current cleaned data. The patient counts (452,863) are unchanged. *Path fixed:* the ten notebooks now read `../data/sam3/cleaned_data.csv`. They have not been re-run, so their outputs are still stale. *Still to do:* re-run all twelve.
-2. **Random features have no seed.** `np.random.rand`, `np.random.binomial` and `np.random.randint` are called without a seed, so results involving the random features differ on each run. *Suggested change:* add `rng = np.random.default_rng(42)` and use `rng.random(n)`, `rng.binomial(1, 0.5, n)` and `rng.integers(1, 11, n)`.
+1. **Input path and stale outputs (all 12 notebooks; fixed and re-run).** `01` to `07`, `08_…_less_3`, `09` and `11` read `../../data/sam3/cleaned_data.csv`, which from `2_feature_selection/` points outside the repository; `08_…_or_not_worse` and `10` read the correct `../data/sam3/cleaned_data.csv`. Neither group matches the current data. The current `cleaned_data.csv` has 74 variables (77 columns with the random features). The first group shows 74 columns (71 variables, without `thrombectomy_centre`, `MT_transfer_unit` or `thrombectomy_centre_dynamic`), and the second shows 75 (72 variables, with `thrombectomy_centre` only). All outputs therefore predate the current cleaned data. The patient counts (452,863) are unchanged. *Fixed:* the ten notebooks now read `../data/sam3/cleaned_data.csv`, and all twelve were re-run on the current data (77 columns). The leading features and their scores are identical to the earlier run; only the order after the first random feature changed. The `[CHECK]` notes about stale outputs were removed and the commentary updated (positions of the random features, maximum and final scores).
+2. **Random features have no seed.** `np.random.rand`, `np.random.binomial` and `np.random.randint` are called without a seed, so results involving the random features differ on each run. The re-run confirmed this: the positions of the random features, and the order of the features chosen after them, changed in eleven of the twelve notebooks. The commentary now says so. *Suggested change:* add `rng = np.random.default_rng(42)` and use `rng.random(n)`, `rng.binomial(1, 0.5, n)` and `rng.integers(1, 11, n)`.
 3. **"95% CI" is not a confidence interval.** It is the 2.5th and 97.5th percentiles of five fold results, which is close to the range across folds. The markdown now says so. *Suggested change:* rename the columns to `fold_min` and `fold_max`, or report the mean ± 1.96 × SD / √5 and call it an approximate CI.
 4. **Feature selection is evaluated on the same folds used to choose features.** This is acceptable for ranking, and the markdown says so, but the AUC/R² values are optimistic.
 5. **Untreated sample size not printed** (`02`, `04`, `10`, `11`). The treatment exclusion comes after the count print (in `10` and `11` it is at the end of the same cell). *Suggested change:* add `print(f"Untreated admissions analysed: {len(data)}")` after the exclusion.
@@ -47,7 +48,7 @@ All twelve notebooks use the same template: single-feature XGBoost models, then 
 7. **Outcome prevalence not printed** (all binary outcomes). *Suggested change:* `print(data[y_col_name].value_counts())` before the k-fold split, to report class balance.
 8. **`07`: the team filter means something different.** It is applied after restricting to thrombolysed patients, so "300 admissions" becomes "300 thrombolysed patients", which removes 5,451 of 55,302 patients. The markdown now explains this. Confirm that this is intended.
 9. **`07`: missing haemorrhage values are set to 0.** Marked `[CHECK]` in the notebook.
-10. **`03`, `04`: the single-feature results are not saved**, but `output/single_feature_selection_los*_results.csv` files exist, so they may be stale.
+10. **Orphan output files.** `output/feature_selection_disability_less_3_no_treatment_results.csv` and `output/single_feature_selection_disability_less_3_no_treatment_results.csv` (August 2026) are not written by any current notebook (`10` writes `feature_selection_good_outcome_no_treatment_…` instead) and are stale; consider deleting them. (`03` and `04` do save their single-feature results, and the headers now say so.)
 11. **`05`, `07`: the forward-selection cell re-saves the single-feature `results` table** (in `05`, to the file that the next cell then overwrites). This does no harm but could confuse; remove that `to_csv` line from the selection loop.
 12. **`11`: output file name** `single_feature_selection_disability_less_6_no_treatmentresults.csv` is missing an underscore.
 13. **`06`: folds are stratified by team only**, not by thrombectomy use.
@@ -58,7 +59,7 @@ All twelve notebooks use the same template: single-feature XGBoost models, then 
 
 **Aims not fully addressed:** none.
 
-**Open placeholders:** `[RESULT NEEDED]` for untreated and LOS sample sizes and for outcome prevalence; `[CHECK]` for the input path and stale outputs, the random seed, and (in `07`) missing haemorrhage values.
+**Open placeholders:** `[RESULT NEEDED]` for untreated and LOS sample sizes and for outcome prevalence; `[CHECK]` for (in `07`) missing haemorrhage values.
 
 ## `2_feature_selection/90_plot_feature_selection.ipynb`
 
@@ -72,7 +73,7 @@ All twelve notebooks use the same template: single-feature XGBoost models, then 
 - There is no x-axis label (`ax.set_xlabel` is commented out); suggest `ax.set_xlabel('Features in order of selection')`. The commented-out line is a leftover.
 - The key `disability_less_3` holds the *good outcome* results, not mRS 0–2; rename the key to `good_outcome` to avoid confusion. The mRS 0–2 results are not plotted.
 - Uncertainty across folds is not shown, because the source notebooks save only the mean. Suggest also saving per-fold results.
-- The source CSVs may be stale (see the `2_feature_selection/` section above).
+- Re-run with the other feature selection notebooks; the figures now reflect the current data.
 
 ## `3_SHAP/` (notebooks 01 to 12)
 

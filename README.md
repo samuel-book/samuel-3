@@ -8,9 +8,9 @@ Unless stated otherwise, a **good outcome** is a discharge modified Rankin Scale
 
 Within each folder, notebooks are numbered in the order they are intended to be run.
 
-**Notebook review (December 2026).** Every notebook has been through a markdown-only edit pass against `prompts/notebook_prompt.md`. Each now has a header (aims, study type, population, inputs and outputs), explanations, commentary that matches the outputs, suggested figure captions and conclusions. Apart from a fix to the patient selection in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`), which were then re-run, and corrected data paths, problems found in the code or outputs were not fixed; they are listed, with suggested code, in [`notebook_edit_report.md`](notebook_edit_report.md). Text marked `[CHECK: …]` or `[RESULT NEEDED: …]` in a notebook still needs attention. The main remaining problem is:
+**Notebook review (December 2026).** Every notebook has been through a markdown-only edit pass against `prompts/notebook_prompt.md`. Each now has a header (aims, study type, population, inputs and outputs), explanations, commentary that matches the outputs, suggested figure captions and conclusions. Apart from a fix to the patient selection in five `3_SHAP` notebooks (`07`, `09`, `10`, `10a`, `11`), which were then re-run, and corrected data paths (the `2_feature_selection/` notebooks were then re-run), problems found in the code or outputs were not fixed; they are listed, with suggested code, in [`notebook_edit_report.md`](notebook_edit_report.md). Text marked `[CHECK: …]` or `[RESULT NEEDED: …]` in a notebook still needs attention. The main remaining problem is:
 
-- **`2_feature_selection/` and `3_SHAP/01` to `06`, `08` and `12`:** the outputs come from an earlier run. These notebooks read `../../data/…`, which doesn't exist; the path has been corrected to `../data/…`, but the notebooks have not been re-run.
+- **`3_SHAP/01` to `06`, `08` and `12`:** the outputs come from an earlier run. These notebooks read `../../data/…`, which doesn't exist; the path has been corrected to `../data/…`, but the notebooks have not been re-run. (The `2_feature_selection/` notebooks have been re-run with the corrected path.)
 
 ## Folders
 
