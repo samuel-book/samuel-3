@@ -60,11 +60,13 @@ Outcome and treatment-use models explained with SHAP values.
 
 ### `4_target_trial_emulation/`
 
-Target trial emulation, matching treated and untreated patients exactly. `trial_groups.csv` defines the trial groups; `output/` holds result tables and charts.
+Target trial emulation, matching each treated patient to untreated patients either exactly (identical on the matching features) or by similarity (the most similar untreated patients, nearest-neighbour matching). `trial_groups.csv` defines the trial groups; `output/` holds result tables and charts.
 
-- `01_non_mild_thrombolysis_thrombectomy_target_trial_good_outcome.ipynb`: IVT and MT strategies in non-mild stroke arriving within 6 hours.
-- `02_mild_thrombolysis_by_nihss_1_to_5_target_trial_good_outcome.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours, by individual NIHSS score.
-- `03_target_trials_all_patients_treatments.ipynb`: IVT and MT across all stroke severities, with good outcome, death, discharge disability, length of stay and discharge destination as outcomes, plus sensitivity analyses. Each figure is saved in portrait for the journal and, with a `_landscape` suffix, at 16:9 slide size for presentations (the flow diagram is portrait only).
+- `01_non_mild_thrombolysis_thrombectomy_target_trial_good_outcome.ipynb`: IVT and MT strategies in non-mild stroke arriving within 6 hours, exact matching.
+- `02_mild_thrombolysis_by_nihss_1_to_5_target_trial_good_outcome.ipynb`: thrombolysis in mild stroke (NIHSS 1–5) arriving within 4 hours, by individual NIHSS score, similarity matching.
+- `03_target_trials_all_patients_treatments.ipynb`: IVT and MT across all stroke severities (exact matching), with good outcome, death, discharge disability, length of stay and discharge destination as outcomes, plus sensitivity analyses. Each figure is saved in portrait for the journal and, with a `_landscape` suffix, at 16:9 slide size for presentations (the flow diagram is portrait only).
+- `04_target_trials_all_patients_treatments_similarity_matching.ipynb`: as `03`, with similarity matching in place of exact matching.
+- `05_non_mild_thrombolysis_thrombectomy_target_trial_good_outcome_similarity_matching.ipynb`: as `01`, with similarity matching in place of exact matching (the primary target trial analysis for non-mild stroke, used in folder 7).
 
 ### `5_ml_s_learner/`
 
