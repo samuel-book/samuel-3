@@ -1,0 +1,74 @@
+field_name,source,ssnap_section,question_number,description,data_type,field_kind,samuel_notes
+SiteName,SSNAP,,,Name of team,,Identifier,First admitting emergency stroke team
+S01AgeOnArrival,SSNAP,1 Patient details and arrival,1.5,Age on arrival,int,Question response,"5 year band, e.g.75-79"
+S01Gender,SSNAP,1 Patient details and arrival,1.6,Gender,varchar,Question response,
+S01PostcodeOut,SSNAP,1 Patient details and arrival,1.7,Postcode of usual address (first part),varchar,Question response,Convert postcode to MSOA if possible
+S01Ethnicity,SSNAP,1 Patient details and arrival,1.8,Ethnicity,varchar,Question response,"Limit to: all white (A,B,C), Asian (H,J,K,P,L,R), African/Caribbean/Black(M,A,P), Not stated/unknown(Z,99), Other"
+S01OnsetInHospital,SSNAP,1 Patient details and arrival,1.10,Was the patient already an inpatient at the time of stroke?,varchar,Question response,
+S01OnsetDateTime,SSNAP,1 Patient details and arrival,1.11,Date/time of onset/awareness of symptoms,datetime,Question response,Time in minutes relative to first arrival time.
+S01OnsetDateTime_TNK,SSNAP,1 Patient details and arrival,,Time not entered,bit,Flag (sub-option of preceding field),
+S01ArriveByAmbulance,SSNAP,1 Patient details and arrival,1.12,Did the patient arrive by ambulance?,varchar,Question response,
+S01FirstArrivalDateTime,SSNAP,1 Patient details and arrival,1.13,Date/time patient arrived at hospital,datetime,Question response,"Limit to 4 hour part of day (e.g. midnight to 4 am), day of week, and year."
+S02ComorbiditiesLabel,SSNAP,2 First 72 hours,2.1,Did the patient have any of the following comorbidities prior to this admission?,varchar,Question header (no data value),
+S02CoMCongestiveHeartFailure,SSNAP,2 First 72 hours,2.1.1a,Comorbidity: Congestive heart failure,varchar,Question response,
+S02CoMHypertension,SSNAP,2 First 72 hours,2.1.1b,Comorbidity: Hypertension,varchar,Question response,
+S02CoMAtrialFibrillation,SSNAP,2 First 72 hours,2.1.1c,Comorbidity: Atrial fibrillation,varchar,Question response,
+S02CoMDiabetes,SSNAP,2 First 72 hours,2.1.1d,Comorbidity: Diabetes,varchar,Question response,
+S02CoMStrokeTIA,SSNAP,2 First 72 hours,2.1.1e,Comorbidity: Previous stroke/TIA,varchar,Question response,
+S02CoMDementia,SSNAP,2 First 72 hours,2.1.1f,Comorbidity: Dementia,varchar,Question response,
+S02CoMAFAntiplatelet,SSNAP,2 First 72 hours,2.1.6,Was the patient on antiplatelet medication prior to admission?,varchar,Question response,
+S02CoMAFAnticoagulent,SSNAP,2 First 72 hours,2.1.7,Was the patient on anticoagulant medication prior to admission?,varchar,Question response,
+S02CoMAFAnticoagulentLabel,SSNAP,2 First 72 hours,2.1.7a,What anticoagulant was the patient prescribed before their stroke?,varchar,Question header (no data value),
+S02CoMAFAnticoagulentVitK,SSNAP,2 First 72 hours,2.1.7a,Pre-stroke anticoagulant: Vitamin K antagonists (includes Warfarin),bit,Flag (sub-option of preceding field),
+S02CoMAFAnticoagulentDOACtVitK,SSNAP,2 First 72 hours,2.1.7a,Pre-stroke anticoagulant: Direct Oral Anticoagulant (DOAC),bit,Flag (sub-option of preceding field),
+S02CoMAFAnticoagulentHeparin,SSNAP,2 First 72 hours,2.1.7a,Pre-stroke anticoagulant: Heparin,bit,Flag (sub-option of preceding field),
+S02INR,SSNAP,2 First 72 hours,2.1.7b,"What was the patient's International Normalised ratio (INR) on arrival at hospital (if inpatient, INR at the time of stroke onset)?",decimal,Question response,
+S02INRHigh,SSNAP,2 First 72 hours,,INR greater than 10,bit,Flag (sub-option of preceding field),
+S02INRNK,SSNAP,2 First 72 hours,,INR not checked,bit,Flag (sub-option of preceding field),
+S02NewAFDiagnosis,SSNAP,2 First 72 hours,2.1.8,Was a new diagnosis of AF made on admission?,varchar,Question response,
+S02RankinBeforeStroke,SSNAP,2 First 72 hours,2.2,What was the patient's modified Rankin Scale score before this stroke?,int,Question response,
+S02NihssArrival,SSNAP,2 First 72 hours,2.3,What was the patient's NIHSS score on arrival?,int,Question response,
+S02NihssArrivalLoc,SSNAP,2 First 72 hours,2.3.1,NIHSS on arrival: Level of Consciousness (LOC),int,Question response,
+S02NihssArrivalLocQuestions,SSNAP,2 First 72 hours,2.3.2,NIHSS on arrival: LOC Questions,int,Question response,
+S02NihssArrivalLocCommands,SSNAP,2 First 72 hours,2.3.3,NIHSS on arrival: LOC Commands,int,Question response,
+S02NihssArrivalBestGaze,SSNAP,2 First 72 hours,2.3.4,NIHSS on arrival: Best Gaze,int,Question response,
+S02NihssArrivalVisual,SSNAP,2 First 72 hours,2.3.5,NIHSS on arrival: Visual,int,Question response,
+S02NihssArrivalFacialPalsy,SSNAP,2 First 72 hours,2.3.6,NIHSS on arrival: Facial Palsy,int,Question response,
+S02NihssArrivalMotorArmLeft,SSNAP,2 First 72 hours,2.3.7,NIHSS on arrival: Motor Arm (left),int,Question response,
+S02NihssArrivalMotorArmRight,SSNAP,2 First 72 hours,2.3.8,NIHSS on arrival: Motor Arm (right),int,Question response,
+S02NihssArrivalMotorLegLeft,SSNAP,2 First 72 hours,2.3.9,NIHSS on arrival: Motor Leg (left),int,Question response,
+S02NihssArrivalMotorLegRight,SSNAP,2 First 72 hours,2.3.10,NIHSS on arrival: Motor Leg (right),int,Question response,
+S02NihssArrivalLimbAtaxia,SSNAP,2 First 72 hours,2.3.11,NIHSS on arrival: Limb Ataxia,int,Question response,
+S02NihssArrivalSensory,SSNAP,2 First 72 hours,2.3.12,NIHSS on arrival: Sensory,int,Question response,
+S02NihssArrivalBestLanguage,SSNAP,2 First 72 hours,2.3.13,NIHSS on arrival: Best Language,int,Question response,
+S02NihssArrivalDysarthria,SSNAP,2 First 72 hours,2.3.14,NIHSS on arrival: Dysarthria,int,Question response,
+S02NihssArrivalExtinctionInattention,SSNAP,2 First 72 hours,2.3.15,NIHSS on arrival: Extinction and Inattention,int,Question response,
+S02BrainImagingDateTime,SSNAP,2 First 72 hours,2.4,Date and time of first brain imaging after stroke,datetime,Question response,Time in minutes relative to first arrival time.
+S02BrainImagingNotPerformed,SSNAP,2 First 72 hours,,Not imaged,bit,Flag (sub-option of preceding field),
+S02AspectsScore,SSNAP,2 First 72 hours,2.4vii,ASPECTS score,int,Question response,
+S02StrokeType,SSNAP,2 First 72 hours,2.5,What was the type of stroke?,varchar,Question response,
+S02LVOInfarction,SSNAP,2 First 72 hours,2.5.1,Was the infarction a Large Vessel Occlusion?,varchar,Question response,
+S02Thrombolysis,SSNAP,2 First 72 hours,2.6,Was the patient given thrombolysis?,varchar,Question response,
+S02ThrombolysisDateTime,SSNAP,2 First 72 hours,2.7,Date and time patient was thrombolysed,datetime,Question response,
+S02ThrombolysisCerebralHaemorrhage,SSNAP,2 First 72 hours,2.8,Was there evidence of cerebral haemorrhage on brain imaging after the patient received thrombolysis/thrombectomy?,varchar,Question response,
+S02Nihss24Hrs,SSNAP,2 First 72 hours,2.9,What was the patient's NIHSS score at 24 hours after thrombolysis / intra-arterial intervention?,int,Question response,
+S02IAIReferralDateTime,SSNAP,2 First 72 hours,2.11.0a,Date and time of initial referral for intra-arterial intervention,datetime,Question response,Time in minutes relative to first arrival time.
+S02IAIReferralAmbulanceDepartDateTime,SSNAP,2 First 72 hours,2.11.0c,Date and time ambulance departed referring hospital,datetime,Question response,Time in minutes relative to first arrival time.
+S02IAI,SSNAP,2 First 72 hours,2.11,Did the patient receive an intra-arterial intervention for acute stroke?,varchar,Question response,
+S02IAIAspects,SSNAP,2 First 72 hours,2.11.2b,Measurement of ASPECTS score,varchar,Question response,
+S02IAIPerfusionImaging,SSNAP,2 First 72 hours,2.11.2c,Assessment of ischaemic penumbra by perfusion imaging,varchar,Question response,
+S02IAIArterialPunctureDateTime,SSNAP,2 First 72 hours,2.11.6a,Date and time of arterial puncture,datetime,Question response,Time in minutes relative to first arrival time.
+S07DischargeType,SSNAP,7 Discharge,7.1,The patient:,varchar,Question response,Last discharge from stroke care (SSNAP unit)
+S07DeathDate,SSNAP,7 Discharge,7.1.1,What was the date of death?,date,Question response,Time in minutes relative to first arrival time.
+S07StrokeUnitDeath,SSNAP,7 Discharge,7.1.2,Did the patient die in the stroke unit?,varchar,Question response,
+S07HospitalDischargeDateTime,SSNAP,7 Discharge,7.3,Date and time of discharge/transfer from team,datetime,Question response,Last discharge. Time in minutes relative to first arrival time.
+S07RankinDischarge,SSNAP,7 Discharge,7.4,Modified Rankin Scale score at discharge/transfer,int,Question response,
+S07CareHomeDischarge,SSNAP,7 Discharge,7.5,"If discharged to a care home, was the patient:",varchar,Question response,
+S07DischargedEsdmt,SSNAP,7 Discharge,7.7,Was the patient discharged with an Early Supported Discharge multidisciplinary team?,varchar,Question response,
+S07DischargedMcrt,SSNAP,7 Discharge,7.8,Was the patient discharged with a multidisciplinary community rehabilitation team?,varchar,Question response,
+S07DischargedESD,SSNAP,7 Discharge,7.8.1,Was the patient discharged with a combined ESD-CRT service?,varchar,Question response,
+S07AdlHelp,SSNAP,7 Discharge,7.9,Did the patient require help with personal activities of daily living (ADL)?,varchar,Question response,
+CallConnectedtoArrivalMinutes,Ambulance service,,,Minutes from 999 call connected to arrival at hospital,int,Derived interval,Ambulance-linked data; minutes
+ArrivalPatientLocationtoArrivalMinutes,Ambulance service,,,Minutes from ambulance arrival at patient location to arrival at hospital,int,Derived interval,Ambulance-linked data; minutes
+DeparturePatientLocationtoArrivalMinutes,Ambulance service,,,Minutes from ambulance departure from patient location to arrival at hospital,int,Derived interval,Ambulance-linked data; minutes
+WheelsStoptoArrivalMinutes,Ambulance service,,,Minutes from ambulance wheels stop at hospital to SSNAP-recorded hospital arrival,int,Derived interval,Ambulance-linked data; minutes
