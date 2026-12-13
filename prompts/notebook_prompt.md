@@ -118,6 +118,7 @@ If I do not state a mode, ask which one I want before starting. Apply the SHARED
    - Clear, numbered aims
    - Study type and unit of analysis
    - The data and population: data source(s), time period, inclusion/exclusion criteria, and final sample size (in the relevant units)
+   - Methods used with full references where appropriate
    - Inputs (files read) and outputs (files, figures, or models saved)
 2. **Section headings** that reflect the flow of the analysis.
 3. **Above each code cell block:** a brief, plain-language explanation of why this step is done and what it does.
@@ -145,6 +146,7 @@ If I do not state a mode, ask which one I want before starting. Apply the SHARED
 - For figures: no titles, labelled axes with units, colour-blind-safe palette, uncertainty shown where available. Save figures to the outputs folder (e.g. PNG at 300 dpi and/or SVG) as well as displaying them.
 - For results on transformed scales, include the conversion cell (see Interpretable scales).
 - Include the checks in STUDY-TYPE CHECKS relevant to the analysis (e.g. calibration for prediction models, balance diagnostics for weighting).
+- When displaying dataframes, ensure all rows are displayed
 - Do not include code that displays row-level or identifiable data.
 - Use only libraries already used in the notebook or listed in Settings. Ask before adding a new dependency.
 
