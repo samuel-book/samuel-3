@@ -124,14 +124,12 @@ Figures for presentations: a visual abstract, a pathway infographic, patient and
 
 ### `data/`
 
-Input data: SSNAP-derived datasets (`sam2/`, `sam3/`) and SSNAP annual reports. The patient-level data come from the Sentinel Stroke National Audit Programme (SSNAP) and are not publicly available; access is through the data controller, the Healthcare Quality Improvement Partnership (HQIP). The environment includes `cryptpandas` for reading encrypted DataFrames, although none of the current notebooks uses it.
+Contains data used for the analysis. The `data/` folder is excluded from the git repository (see `.gitignore`), apart from a few files added explicitly.
 
 - `sam3/clean_data.ipynb`: cleans the SAMueL-3 extract (2020–2025) and writes `cleaned_data.csv` and `cleaned_data_anon_teams.csv`, the inputs to the analysis notebooks, with a record of the cleaning steps and numbers excluded.
 - `sam3/create_synthetic_data.ipynb`: builds a shareable synthetic version of the cleaned data (in `sam3/synthetic_data/`), with outcomes related to patient characteristics and treatment as in the real data, for demonstrating the S-learner code without access to the real data.
-- `sam2/`: notebooks from the earlier SAMueL-2 data (`01_clean_raw_data.ipynb`, `02_reasoning_behind_clean_raw_data.ipynb`, `select_data_for_models.ipynb`, `thrombolysis_descriptive_stats.ipynb`, and `temp.ipynb`, a scratch file that can be deleted). These are not used by the SAMueL-3 analyses.
 - `geography/`: travel-time matrices, 2025 admission estimates by LSOA, and boundary files used by `1_descriptive_stats/03a` and `03b`.
 
-The `data/` folder is excluded from the git repository (see `.gitignore`), apart from a few files added explicitly.
 
 ## Setting up the environment
 
