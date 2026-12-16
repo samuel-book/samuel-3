@@ -15,8 +15,9 @@ def load_expected_transfer_times(hospitals_file, travel_time_file,
         `stroke_hospitals_2025.csv` (columns 'SSNAP name', 'Postcode',
         'MT_transfer_postcode').
     travel_time_file : str or Path
-        `inter_hospital_pivoted_time.csv`: travel time matrix with rows
-        'from_postcode' and one column per destination postcode.
+        `inter_hospital_pivoted_time_google_tues11am.csv` (or another file
+        in the same layout): travel time matrix with rows 'from_postcode'
+        and one column per destination postcode.
     stroke_teams : iterable of str
         Stroke teams to look up (as in the SSNAP data).
 
