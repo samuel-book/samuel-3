@@ -128,7 +128,7 @@ Contains data used for the analysis. The `data/` folder is excluded from the git
 
 - `sam3/clean_data.ipynb`: cleans the SAMueL-3 extract (2020–2025) and writes `cleaned_data.csv` and `cleaned_data_anon_teams.csv`, the inputs to the analysis notebooks, with a record of the cleaning steps and numbers excluded.
 - `sam3/create_synthetic_data.ipynb`: builds a shareable synthetic version of the cleaned data (in `sam3/synthetic_data/`), with outcomes related to patient characteristics and treatment as in the real data, for demonstrating the S-learner code without access to the real data.
-- `geography/`: travel-time matrices, 2025 admission estimates by LSOA, and boundary files used by `1_descriptive_stats/03a` and `03b`.
+- `geography/`: travel-time matrices (original modelled times, and `*_google_tues11am.csv` versions corrected to Google Maps times for 11am on a Tuesday, which the analyses use), 2025 admission estimates by LSOA, and boundary files used by `1_descriptive_stats/03a` and `03b`.
 
 
 ## Setting up the environment
