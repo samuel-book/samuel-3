@@ -19,7 +19,7 @@ If I do not state a mode, ask which one I want before starting. Apply the SHARED
 * **Study type(s):** ___ (e.g. descriptive/epidemiological, comparative/causal, prediction or machine learning, time-to-event, variation/benchmarking between providers, trial analysis, health economic, imaging, text/NLP, signals/time series, simulation/modelling)
 * **Unit of analysis:** ___ (e.g. patient, admission/episode, hospital/team, image, document, sample)
 * **Data source(s) and governance constraints:** ___
-* **Small-count suppression threshold:** ___ (default: counts below 10)
+* **Small-count suppression threshold:** ___ (default: counts below 6)
 * **Language and libraries:** ___ (default: Python with pandas, numpy, matplotlib, statsmodels/scikit-learn; adapt the same principles if the kernel is R or another language)
 * **Project folder structure for inputs and outputs:** ___
 * **Relevant reporting guideline:** ___ (e.g. STROBE/RECORD, TARGET, TRIPOD+AI, CONSORT, CHEERS, CLAIM, STARD); used to check that the notebook captures what the eventual paper will need
