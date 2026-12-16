@@ -18,6 +18,8 @@ Descriptive statistics.
 - `02_thrombctomy.ipynb`: thrombectomy use, and variation between stroke teams in transfer for thrombectomy.
 - `03a_geography_data_processing.ipynb`: prepares the geographical data for `03b`: finds the nearest mechanical thrombectomy (MT) unit for each stroke unit and each small area (LSOA), with road travel times, using the 2024/25 stroke unit list.
 - `03b_geography_maps.ipynb`: maps road travel time from every LSOA in England to an MT centre under three pathways (direct to the nearest MT centre; to the nearest thrombolysis unit then its designated MT centre; to the nearest thrombolysis unit then the MT centre nearest to it), the extra time each transfer pathway adds, and where designated transfers send patients further than the nearest MT centre.
+- `04a_access_time_outcomes.ipynb`: estimates, for each LSOA in England, the time from stroke onset to thrombolysis and thrombectomy, the expected benefit (using the `stroke-outcome` package) and the benefit lost to travel, with alternative assumptions for sensitivity analysis. Run after `03a`.
+- `04b_access_maps_demographics.ipynb`: maps access and benefit, compares them by deprivation, age, ethnicity, rurality and region, identifies areas with high need and poor access, and compares going directly to an MT centre with transfer. Run after `04a`.
 
 Results are saved in `output/`.
 
