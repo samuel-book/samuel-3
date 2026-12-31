@@ -4,30 +4,72 @@ age,1,Background,yes,clear,Fixed by the time of the stroke
 ethnicity,1,Background,no,clear,Present from birth
 stroke_team,1,Background,no,clear,"Set by where the patient lives, before the stroke"
 thrombectomy_centre,1,Background,no,clear,"A feature of the hospital, not of the patient"
+MT_transfer_unit,1,Background,no,clear,Set by the stroke team: the unit it normally transfers patients to
+thrombectomy_centre_dynamic,1,Background,no,clear,"A feature of the hospital in that year, not of the patient"
+year,1,Background,no,clear,Calendar time; nothing about the patient can change it
+month,1,Background,no,clear,As above
 diabetes,2,Long-term conditions,yes,debatable,"Usually long-standing, but the order among these four conditions is unknown"
 hypertension,2,Long-term conditions,yes,debatable,As above
 any_afib_diagnosis,2,Long-term conditions,yes,debatable,As above; some atrial fibrillation is first found after the stroke
 congestive_heart_failure,2,Long-term conditions,yes,debatable,As above
+prior_stroke_tia,2,Long-term conditions,yes,debatable,"Happened before this stroke, but the order among the long-term conditions is unknown"
+atrial_fibrillation,2,Long-term conditions,no,debatable,As for the other long-term conditions; only cases known before the stroke
 prior_disability,3,State before the stroke,yes,clear,Describes the patient just before the stroke
 afib_anticoagulant,3,State before the stroke,yes,clear,Treatment already being taken when the stroke happened
+afib_antiplatelet,3,State before the stroke,no,clear,Treatment already being taken when the stroke happened
+afib_vit_k_anticoagulant,3,State before the stroke,no,clear,Type of anticoagulant already being taken when the stroke happened
+afib_doac_anticoagulant,3,State before the stroke,no,clear,Type of anticoagulant already being taken when the stroke happened
+afib_heparin_anticoagulant,3,State before the stroke,no,clear,Type of anticoagulant already being taken when the stroke happened
 infarction,4,The stroke,yes,clear,Stroke type is decided at onset
 onset_during_sleep,4,The stroke,yes,clear,Circumstance of onset
+weekday,4 to 9,The stroke,no,debatable,"Day of arrival: follows from when the stroke happened, but may itself affect travel times"
+arrival_time_3_hour_period,4 to 9,The stroke,no,debatable,"Time of day of arrival: follows from when the stroke happened, but may itself affect travel times"
 lvo,5,Blocked vessel,yes,debatable,Placed after stroke type because it applies only to ischaemic stroke
 stroke_severity,6,Stroke severity,yes,clear,A result of the stroke; measured on arrival
+nihss_complete,6,Stroke severity,no,clear,Recorded with severity on arrival; the same for every patient in the cleaned data
+nihss_arrival_loc,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_loc_questions,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_loc_commands,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_best_gaze,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_visual,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_facial_palsy,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_motor_arm_left,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_motor_arm_right,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_motor_leg_left,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_motor_leg_right,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_limb_ataxia,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_sensory,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_best_language,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_dysarthria,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
+nihss_arrival_extinction_inattention,6,Stroke severity,no,clear,"Part of the total severity score, so do not use it together with stroke_severity"
 onset_known,7,Knowledge of onset time,yes,debatable,Severe stroke can stop a patient saying when it began
 precise_onset_known,7,Knowledge of onset time,no,debatable,As above
 arrive_by_ambulance,8,Travel to hospital,yes,clear,Follows onset; chosen partly because of severity
+call_to_ambulance_arrival_time,8.1,Travel to hospital,no,clear,First stage of the ambulance journey
+ambulance_on_scene_time,8.2,Travel to hospital,no,clear,Second stage of the ambulance journey
+ambulance_travel_to_hospital_time,8.3,Travel to hospital,no,clear,Third stage of the ambulance journey
+ambulance_wait_time_at_hospital,8.4,Travel to hospital,no,clear,From the ambulance stopping at hospital to recorded arrival
 onset_to_arrival_time,9,Arrival,no,clear,Known once the patient arrives
+new_afib_diagnosis,9 to 15,Arrival,no,debatable,"Diagnosed during the admission, at a time that is not recorded"
 arrival_to_scan_time,10,First scan,no,clear,Follows arrival
+aspects_score,10 to 11,First scan,no,debatable,Read from the first scan or from later imaging
 perfusion_imaging_used,11,Further imaging,no,debatable,Usually with or soon after the first scan; may follow the start of thrombolysis
+ai_aspects,11 to 14,Further imaging,no,debatable,Recorded only with thrombectomy; the time of measurement is not recorded
+arrival_to_thrombectomy_referral_time,11 to 13,Further imaging,no,debatable,"Referral follows the scan, but may come before or after thrombolysis"
 thrombolysis,12,Thrombolysis,yes,clear,Needs a scan first
 onset_to_thrombolysis_time,12,Thrombolysis,no,clear,Fixed when thrombolysis is given
+scan_to_thrombolysis_time,12,Thrombolysis,no,clear,Fixed when thrombolysis is given
+arrival_to_thrombolysis_time,12,Thrombolysis,no,clear,Fixed when thrombolysis is given
 transfer_used,13,Transfer,no,debatable,"Usually after thrombolysis, but can be arranged at the same time"
 transfer_time,13,Transfer,no,clear,Fixed by the transfer
 thrombectomy,14,Thrombectomy,yes,clear,Usually after thrombolysis and any transfer
 onset_to_thrombectomy_time,14,Thrombectomy,no,clear,Fixed when thrombectomy is done
+arrival_to_thrombectomy_time,14,Thrombectomy,no,clear,Fixed when thrombectomy is done
 thrombolysis_induced_haemorrhage,15,Complication of treatment,no,debatable,Follows thrombolysis; may come before or after thrombectomy
+Thrombolysis_NIHSS_24_hr,15,Complication of treatment,no,debatable,Measured 24 hours after treatment; order against haemorrhage after treatment is unknown
 discharge_disability,16,Outcome at discharge,yes,clear,Measured at discharge
 death,16,Outcome at discharge,no,clear,The same as a discharge disability score of 6
+stroke_unit_death,16,Outcome at discharge,no,clear,"Part of death, so the same as a discharge disability score of 6"
+needs_assistance_on_discharge,16,Outcome at discharge,no,debatable,"Assessed at discharge, together with discharge disability"
 discharge_destination,17,Destination and length of stay,no,clear,Depends on disability at discharge; no order assumed with length of stay
 length_of_stay,17,Destination and length of stay,no,debatable,No order assumed with destination: waiting for a place can lengthen the stay
