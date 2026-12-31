@@ -106,6 +106,22 @@ Directed acyclic graphs (DAGs) of the key determinants of treatment use and outc
 
 - `01_thrombolysis_thrombectomy_dag.ipynb`: draws the DAGs with Graphviz and saves them as PNGs for non-mild and mild stroke with early arrival.
 
+### `10_causal_discovery/`
+
+Causal discovery: methods that suggest a causal diagram from the data, applied to all usable variables. A [guide](10_causal_discovery/guide/README.md) explains the ideas, the methods, the notebooks and how to read the diagrams. Run `run_methods.py` before notebooks `02` to `04`.
+
+- `01_prepare_data.ipynb`: the order of events, the variables, the four patient populations and missing values.
+- `02_single_methods.ipynb`: the diagram from each of 26 method versions.
+- `03_ensembles.ipynb`: diagrams from combining methods by voting.
+- `04_other_populations.ipynb`: the ensemble for all years, for ambulance arrivals, and with the NIHSS items in place of the total.
+
+### `11_causal_discovery_16_features/`
+
+The same analysis on 16 features, for all years (2020–2025), without large vessel occlusion.
+
+- `01_prepare_data.ipynb`, `02_single_methods.ipynb`, `03_ensembles.ipynb`: as in folder 10.
+- `04_compare_with_39_variables.ipynb`: which links change when fewer features are used. Needs the saved graphs from folder 10.
+
 ### `methods/`
 
 A written description of the causal methods ([PDF](methods/samuel_3_causal_methods_description.pdf)) and a plain-language [glossary](methods/causal_methods_glossary.md) of the terms and abbreviations used.

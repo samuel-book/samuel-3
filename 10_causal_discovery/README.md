@@ -2,6 +2,8 @@
 
 Applies the causal discovery methods developed on simulated data (`stroke_causal_exploratory`) to `data/sam3/cleaned_data.csv`. There is no known truth here, so the graphs are drawn as found.
 
+**New here?** Start with the [guide](guide/README.md). It explains causal discovery, the methods, the notebooks and how to read the diagrams.
+
 | File | What it does |
 |---|---|
 | `01_prepare_data.ipynb` | Event order, variables, populations, missing values |

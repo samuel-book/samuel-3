@@ -2,6 +2,8 @@
 
 The analysis in `10_causal_discovery`, repeated on the features of the simulation study (`stroke_causal_exploratory`) without large vessel occlusion (LVO), for all years from 2020 to 2025. LVO is left out because it was not recorded before October 2024.
 
+**New here?** Start with the [guide](../10_causal_discovery/guide/README.md). It covers both folders.
+
 | File | What it does |
 |---|---|
 | `01_prepare_data.ipynb` | Features, event order, missing values |
